@@ -4,7 +4,7 @@ This project was designed for the course Compuational Physics II at the Universi
 
 ## The Physics Background
 
-When a particle collision occurs in a particle accelerator, the particle pieces flash outward from the collision point in a spherical shape, as seen in the image below. 
+When a particle collision occurs in a particle accelerator, the particle pieces flash outward from the collision point in a spherical shape, as seen in the image below. ## 
 
 **INSERT CMSjet IMAGE**
 
