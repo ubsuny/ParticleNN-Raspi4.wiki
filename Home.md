@@ -55,9 +55,13 @@ The password is raspberry, and congratulations, you're in!
 To make things easier, using VNC viewer enables you to view the desktop for your raspberry pi 4, below are instructions for enabling it.
 
 4) Enable VNC viewer on your raspberry pi 4.  Once your ssh'ed in, run these lines of code: 
+
 sudo apt update
+
 sudo apt install realvnc-vnc-server realvnc-vnc-viewer
+
 sudo raspi-config
+
 Then navigate to Interfacing Options > VNC and select Yes, hit enter and finish.
 To avoid a common problem with a blank desktop, also change the resolution to max using sudo raspi-config
 Be sure to reboot using: sudo reboot
@@ -69,15 +73,20 @@ Be sure to reboot using: sudo reboot
 For the purposes of this code, you can use either an ssh terminal or a VNC viewer terminal.
 
 7) Install python 3 using these lines of code:
+
 sudo apt update
+
 sudo apt install python3 idle3
 
 8) Install Jupiter notebook using this tutorial: https://www.instructables.com/Jupyter-Notebook-on-Raspberry-Pi/
 Reboot using: sudo reboot
 
 Now your all set to run this code on your raspberry pi 4!  Simply run these lines of code:
+
 git clone https://github.com/ubsuny/ParticleNN-Raspi4.git
+
 jupyter-notebook
+
 Navigate to the .ipynb file, and click run all!
 
 ## References
