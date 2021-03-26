@@ -38,6 +38,7 @@ Neural Networks work by taking data as input, creating hidden layers to run weig
 ## Instructions
 
 ### For Desktop Computer
+You will need to have Jupiter notebooks installed, and python 3 (complete with Matplotlib and Numpy modules).
 
 ### For Raspberry pi 4
 
@@ -75,12 +76,9 @@ sudo apt install python3 idle3
 Reboot using: sudo reboot
 
 Now your all set to run this code on your raspberry pi 4!  Simply run these lines of code:
-
-
-
-
-
-
+git clone https://github.com/ubsuny/ParticleNN-Raspi4.git
+jupyter-notebook
+Navigate to the .ipynb file, and click run all!
 
 ## References
 
