@@ -33,6 +33,9 @@ Neural Networks work by taking data as input, creating hidden layers to run weig
 
 ## The Project
 
+This project is still in its preliminary phase, expect a lot more details and functionality added by the Final deadline!
+
+
 
 
 ## Instructions
@@ -64,6 +67,7 @@ sudo raspi-config
 
 Then navigate to Interfacing Options > VNC and select Yes, hit enter and finish.
 To avoid a common problem with a blank desktop, also change the resolution to max using sudo raspi-config
+
 Be sure to reboot using: sudo reboot
 
 5) Install VNC viewer from: https://www.realvnc.com/en/connect/download/viewer/
@@ -79,6 +83,7 @@ sudo apt update
 sudo apt install python3 idle3
 
 8) Install Jupiter notebook using this tutorial: https://www.instructables.com/Jupyter-Notebook-on-Raspberry-Pi/
+
 Reboot using: sudo reboot
 
 Now your all set to run this code on your raspberry pi 4!  Simply run these lines of code:
