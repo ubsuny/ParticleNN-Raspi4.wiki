@@ -32,10 +32,46 @@ Neural Networks are essentially a form of machine learning, where the computer i
 Neural Networks work by taking data as input, creating hidden layers to run weights and biases on each input piece, and outputting a classification.  For the reasons of this midterm, we need only worry about our input data, the 4 vectors, and the output data, the classification, but expect more details for the Final project!
 
 ## The Project
+This project is to create a toy model which can be used on jet data (particle collision data) to discover important aspects of interest from the data.
 
-This project is still in its preliminary phase, expect a lot more details and functionality added by the Final deadline!
+### Introduction
+The goal for this work thus far is to distinguish background noise from imperative information contained in jets.  Noise in the data, meaning particles we don't care about which preexisted before the collision of interest, have an exponential distribution of masses.  Meanwhile, the particles of interest which were generated in a collision have a Gaussian mass distribution.  Thus, we can see that we must train a neural network to be able to distinguish which particle masses belong to an exponential vs a Gaussian distribution.
 
+### Methods
 
+This neural network takes a 4 vector of data as input, 3-momentum plus a mass vector.  The 3-momentum data is randomly generated with uniform distributions for theta and phi, where Px = P*cos(theta)cos(phi), Py = P*sin(phi)cos(theta) and Pz = P*cos(phi).
+
+Below is an image of the exponential distribution of masses for the training data.
+
+**INSERT EXP IMAGE**
+
+And below is an image of the gaussian distribution of masses for the training data.
+
+**INSERT EXP IMAGE**
+
+The four vectors for both distributions are then concatenated together, and input into a neural network along with a classification vector which includes 0 for the exponential data pieces and 1 for the gaussian data pieces.
+
+One may wonder why the 3-momentum in the input data is even there.  That is because the neural network will be handed a lot of data, and it must distinguish which data is useful and which is not.
+
+One may also wonder why I did not use pytorch, and instead used TensorFlow.  That is a good question, however due to the large amount of data TensorFlow is a better option as it has faster compilation times.
+
+### Results
+
+**INSERT Results IMAGE**
+
+### Conclusion and Discussion
+
+This project is still in its preliminary phase, expect a lot more details and functionality added by the Final deadline!  The ultimate goal of this specific project is still under discussion.  Later on, this toy model will be able to identify particles independent of the particles mass.  This will be done by using an adversarial neural network, ie a competing neural network which will battle this one to obtain even better results. Things I could do are:
+
+1) Reproduce the results of this paper with a simpler model: https://arxiv.org/pdf/1703.03507.pdf
+
+2) Classify type of particle based off of information from real detectors
+
+3) Add complexities, such as generating many particles which decay and where particles are distributed
+
+4) Use radiation pattern from QCD to determine lighter from heavier particles
+
+5) Any other idea that's worth doing
 
 
 ## Instructions
