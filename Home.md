@@ -11,13 +11,13 @@ To accomplish this project, both physics and computer physics are used together 
 
 When a particle collision occurs in a particle accelerator, the particle pieces flash outward from the collision point in a spherical shape, called a jet, as seen in the image below. The goal is to identify which particles are created in the collision, and especially to identify if new, undiscovered particles are present.
 
-**INSERT CMSjet IMAGE**
+![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/CMSjet.jpg)
 
 
 ### Mathematical Representation of the Particles - 4 Vectors
 In particle physics, for relativist particles, 4 vectors are often used to represent the particles momentum and energy.
 
-**INSERT 4vec IMAGE**
+![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/4vec.gif)
 
 In the above figure, we use E/c = mass, as we use natural units where the speed of light c=1, and E = mass*c = mass.
 
@@ -27,7 +27,7 @@ Due to the immensely large amount of data CERN generates regarding jets and part
 ### Neural Networks
 Neural Networks are essentially a form of machine learning, where the computer is able to make simple decisions and learn from its mistakes, unsupervised.  The unsupervised part is very important, as a human going through all this information would take many lifetimes for a mere fraction of the data.
 
-**INSERT NN IMAGE**
+![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/NN.png)
 
 Neural Networks work by taking data as input, creating hidden layers to run weights and biases on each input piece, and outputting a classification.  For the reasons of this midterm, we need only worry about our input data, the 4 vectors, and the output data, the classification, but expect more details for the Final project!
 
@@ -43,11 +43,11 @@ This neural network takes a 4 vector of data as input, 3-momentum plus a mass ve
 
 Below is an image of the exponential distribution of masses for the training data.
 
-**INSERT EXP IMAGE**
+![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/Exp.png)
 
 And below is an image of the gaussian distribution of masses for the training data.
 
-**INSERT EXP IMAGE**
+![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/Gauss.png)
 
 The four vectors for both distributions are then concatenated together, and input into a neural network along with a classification vector which includes 0 for the exponential data pieces and 1 for the gaussian data pieces.
 
@@ -57,7 +57,15 @@ One may also wonder why I did not use pytorch, and instead used TensorFlow.  Tha
 
 ### Results
 
-**INSERT Results IMAGE**
+The neural network was run on on training set of Ntrain = 1000000, and a test set of Ntest = 1000000.
+
+Below, we can see the percentages for the network correctly/incorrectly guessing each of the 1000000 test data pieces.
+
+![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/Result1.png)
+
+![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/Result2.png)
+
+As we can see, 
 
 ### Conclusion and Discussion
 
