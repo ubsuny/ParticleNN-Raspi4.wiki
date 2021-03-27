@@ -65,7 +65,7 @@ Below, we can see the percentages for the network correctly/incorrectly guessing
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/Result2.png)
 
-As we can see, 
+As we can see, despite the large training set, the model is around 3/4 accurate, however it is better than a pure 50/50 guess.
 
 ### Conclusion and Discussion
 
