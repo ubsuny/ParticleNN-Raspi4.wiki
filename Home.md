@@ -4,7 +4,7 @@ This project was designed for the course Compuational Physics II at the Universi
 
 
 ## The Physics Background
-To accomplish this project, both physics and computer physics are used together to accomplish the tasks at hand, for reasons that will be explained below.  We start with explaining jets, and 4 vectors.
+To accomplish this project, both physics and computer science techniques are used together to accomplish the tasks at hand, for reasons that will be explained below.  We start with explaining jets, and 4 vectors.
 
 
 ### Jets
