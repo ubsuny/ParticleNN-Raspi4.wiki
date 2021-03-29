@@ -22,10 +22,10 @@ In particle physics, for relativist particles, 4 vectors are often used to repre
 In the above figure [2], we use E/c = mass, as we use natural units where the speed of light c=1, and E = mass*c = mass.
 
 ## The Computer Science Background
-Due to the immensely large amount of data CERN generates regarding jets and particle collisions, machine learning is absolutely a must for us humans to be able to find what we are looking for.
+Due to the immensely large amount of data CERN generates regarding jets and particle collisions, machine learning is absolutely a must for us humans to be able to find what we are looking for [5].
 
 ### Neural Networks
-Neural Networks are essentially a form of machine learning, where the computer is able to make simple decisions and learn from its mistakes, unsupervised.  The unsupervised part is very important, as a human going through all this information would take many lifetimes for a mere fraction of the data.  CERN does hundreds of millions of proton-proton collisions evert second, producing 25 GB/s [5].
+Neural Networks are essentially a form of machine learning, where the computer is able to make simple decisions and learn from its mistakes, unsupervised.  The unsupervised part is very important, as a human going through all this information would take many lifetimes for a mere fraction of the data.  CERN does hundreds of millions of proton-proton collisions every second, producing 25 GB/s [5].
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/NN.png)
 
