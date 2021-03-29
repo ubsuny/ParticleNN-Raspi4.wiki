@@ -35,7 +35,7 @@ Neural Networks work by taking data as input, creating hidden layers to run weig
 This project is to create a toy model which can be used on jet data (particle collision data) to discover important aspects of interest from the data.
 
 ### Introduction
-The goal for this work thus far is to distinguish background noise from imperative information contained in jets.  Noise in the data, meaning particles we don't care about which preexisted before the collision of interest, have an exponential distribution of masses.  Meanwhile, the particles of interest which were generated in a collision have a Gaussian mass distribution.  Thus, we can see that we must train a neural network to be able to distinguish which particle masses belong to an exponential vs a Gaussian distribution.
+The goal for this work thus far is to distinguish lighter particles from heavier particles in jets.  At lea dinging order in QCD, radiation a gluon will follow an exponential distribution.  Meanwhile, heavier quarks will have a Gaussian distribution at leading order [6].  Thus, we can see that we must train a neural network to be able to distinguish which particle masses belong to an exponential vs a Gaussian distribution.
 
 ### Methods
 
@@ -151,3 +151,5 @@ Navigate to the .ipynb file, and click run all!
 [4] Decorrelated Jet Substructure Tagging using Adversarial Neural Networks, https://arxiv.org/pdf/1703.03507.pdf
 
 [5] The rise of deep learning. CERNCOURIER. https://cerncourier.com/a/the-rise-of-deep-learning/
+
+[6] Identification of heavy, energetic, hadronically decaying particles using machine-learning techniques, The CMS Collaboration. https://arxiv.org/pdf/2004.08262.pdf
