@@ -53,7 +53,7 @@ The four vectors for both distributions are then concatenated together, and inpu
 
 One may wonder why the 3-momentum in the input data is even there.  That is because the neural network will be handed a lot of data, and it must distinguish which data is useful and which is not.
 
-One may also wonder why I did not use pytorch, and instead used TensorFlow.  That is a good question, however due to the large amount of data TensorFlow is a better option as it has faster compilation times.
+One may also wonder why I did not use pytorch, and instead used TensorFlow.  That is a good question, however due to the large amount of data TensorFlow is a better option as it has faster compilation times [7].
 
 ### Results
 
@@ -153,3 +153,5 @@ Navigate to the .ipynb file, and click run all!
 [5] The rise of deep learning. CERNCOURIER. https://cerncourier.com/a/the-rise-of-deep-learning/
 
 [6] Identification of heavy, energetic, hadronically decaying particles using machine-learning techniques, The CMS Collaboration. https://arxiv.org/pdf/2004.08262.pdf
+
+[7] Is Facebook-backed PyTorch better than Google’s TensorFlow? Packt>. https://subscribe.packtpub.com/is-facebook-backed-pytorch-better-than-googles-tensorflow/
