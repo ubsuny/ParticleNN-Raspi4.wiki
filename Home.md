@@ -35,7 +35,7 @@ Neural Networks work by taking data as input, creating hidden layers to run weig
 This project is to create a toy model which can be used on jet data (particle collision data) to discover important aspects of interest from the data.
 
 ### Introduction
-The goal for this work thus far is to distinguish lighter particles from heavier particles in jets.  At lea dinging order in QCD, radiation a gluon will follow an exponential distribution.  Meanwhile, heavier quarks will have a Gaussian distribution at leading order [6].  Thus, we can see that we must train a neural network to be able to distinguish which particle masses belong to an exponential vs a Gaussian distribution.
+The goal for this work thus far is to distinguish lighter particles from heavier particles in jets.  At leading order in QCD, radiation a gluon will follow an exponential distribution.  Meanwhile, heavier quarks will have a Gaussian distribution at leading order [6].  Thus, we can see that we must train a neural network to be able to distinguish which particle masses belong to an exponential vs a Gaussian distribution.
 
 ### Methods
 
