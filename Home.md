@@ -9,7 +9,7 @@ To accomplish this project, both physics and computer physics are used together 
 
 ### Jets
 
-When a particle collision occurs in a particle accelerator, the particle pieces flash outward from the collision point in a spherical shape, called a jet, as seen in the image below. The goal is to identify which particles are created in the collision, and especially to identify if new, undiscovered particles are present.
+When a particle collision occurs in a particle accelerator, the particle pieces flash outward from the collision point in a spherical shape, called a jet, as seen in the image below. The goal is to identify which particles are created in the collision, and especially to identify if new, undiscovered particles are present [1].
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/CMSjet.jpg)
 
@@ -19,17 +19,17 @@ In particle physics, for relativist particles, 4 vectors are often used to repre
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/4vec.gif)
 
-In the above figure, we use E/c = mass, as we use natural units where the speed of light c=1, and E = mass*c = mass.
+In the above figure [2], we use E/c = mass, as we use natural units where the speed of light c=1, and E = mass*c = mass.
 
 ## The Computer Science Background
 Due to the immensely large amount of data CERN generates regarding jets and particle collisions, machine learning is absolutely a must for us humans to be able to find what we are looking for.
 
 ### Neural Networks
-Neural Networks are essentially a form of machine learning, where the computer is able to make simple decisions and learn from its mistakes, unsupervised.  The unsupervised part is very important, as a human going through all this information would take many lifetimes for a mere fraction of the data.
+Neural Networks are essentially a form of machine learning, where the computer is able to make simple decisions and learn from its mistakes, unsupervised.  The unsupervised part is very important, as a human going through all this information would take many lifetimes for a mere fraction of the data.  CERN does hundreds of millions of proton-proton collisions evert second, producing 25 GB/s [5].
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/NN.png)
 
-Neural Networks work by taking data as input, creating hidden layers to run weights and biases on each input piece, and outputting a classification.  For the reasons of this midterm, we need only worry about our input data, the 4 vectors, and the output data, the classification, but expect more details for the Final project!
+Neural Networks work by taking data as input, creating hidden layers to run weights and biases on each input piece, and outputting a classification [3].  For the reasons of this midterm, we need only worry about our input data, the 4 vectors, and the output data, the classification, but expect more details for the Final project!
 
 ## The Project
 This project is to create a toy model which can be used on jet data (particle collision data) to discover important aspects of interest from the data.
@@ -147,3 +147,7 @@ Navigate to the .ipynb file, and click run all!
 [2] "Four-vectors in Relativity", HyperPhysics, http://hyperphysics.phy-astr.gsu.edu/hbase/Relativ/vec4.html
 
 [3] "AI, Deep Learning, and Neural Networks Explained", InnoArchiTech, https://www.innoarchitech.com/blog/artificial-intelligence-deep-learning-neural-networks-explained
+
+[4] Decorrelated Jet Substructure Tagging using Adversarial Neural Networks, https://arxiv.org/pdf/1703.03507.pdf
+
+[5] The rise of deep learning. CERNCOURIER. https://cerncourier.com/a/the-rise-of-deep-learning/
