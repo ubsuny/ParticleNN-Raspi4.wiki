@@ -9,7 +9,7 @@ To accomplish this project, both physics and computer physics are used together 
 
 ### Jets
 
-When a particle collision occurs in a particle accelerator, the particle pieces flash outward from the collision point in a spherical shape, called a jet, as seen in the image below. The goal is to identify which particles are created in the collision, and especially to identify if new, undiscovered particles are present [1].
+When a particle collision occurs in a particle accelerator, the particle pieces flash outward from the collision point in a spherical shape, called a jet, as seen in the image below [1]. The goal is to identify which particles are created in the collision, and especially to identify if new, undiscovered particles are present.
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/CMSjet.jpg)
 
