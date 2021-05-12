@@ -1,159 +1,332 @@
-# Welcome to the ParticleNN-Raspi4 wiki!
-
-[Project Paper](files/TermPaper.pdf "Project Paper PDF")
-
-This project was designed for the course Compuational Physics II at the University at Buffalo, and is related to work done in Professor Salvatore Rappoccio's research group.  The goal of this work is to develop a Particle Neural Network toy model that uses machine learning to find anomaly's in CERN's massive amount of particle collision data.  The ultimate goal is to develop new physics, by determining which particles are known, we can distinguish known particles from unknown ones.
-
-
-## The Physics Background
-To accomplish this project, both physics and computer science techniques are used together to accomplish the tasks at hand, for reasons that will be explained below.  We start with explaining jets, and 4 vectors.
-
-
-### Jets
-
-When a particle collision occurs in a particle accelerator, the particle pieces flash outward from the collision point in a spherical shape, called a jet, as seen in the image below [1]. The goal is to identify which particles are created in the collision, and especially to identify if new, undiscovered particles are present.
-
-![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/CMSjet.jpg)
-
-
-### Mathematical Representation of the Particles - 4 Vectors
-In particle physics, for relativist particles, 4 vectors are often used to represent the particles momentum and energy.
-
-![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/4vec.gif)
-
-In the above figure [2], we use E/c = mass, as we use natural units where the speed of light c=1, and E = mass*c = mass.
-
-## The Computer Science Background
-Due to the immensely large amount of data CERN generates regarding jets and particle collisions, machine learning is absolutely a must for us humans to be able to find what we are looking for [5].
-
-### Neural Networks
-Neural Networks are essentially a form of machine learning, where the computer is able to make simple decisions and learn from its mistakes, unsupervised.  The unsupervised part is very important, as a human going through all this information would take many lifetimes for a mere fraction of the data.  CERN does hundreds of millions of proton-proton collisions every second, producing 25 GB/s [5].
-
-![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/NN.png)
-
-Neural Networks work by taking data as input, creating hidden layers to run weights and biases on each input piece, and outputting a classification [3].  For the reasons of this midterm, we need only worry about our input data, the 4 vectors, and the output data, the classification, but expect more details for the Final project!
-
-## The Project
-This project is to create a toy model which can be used on jet data (particle collision data) to discover important aspects of interest from the data.
-
-### Introduction
-The goal for this work thus far is to distinguish lighter particles from heavier particles in jets.  At leading order in QCD, radiation from a gluon will follow an exponential distribution.  Meanwhile, heavier quarks will have a Gaussian distribution at leading order [6].  Thus, we can see that we must train a neural network to be able to distinguish which particles belong to an exponential vs a Gaussian distribution.
-
-### Methods
-
-This neural network takes a 4 vector of data as input, 3-momentum plus a mass vector.  The 3-momentum data is randomly generated with uniform distributions for theta and phi, where Px = P*cos(theta)cos(phi), Py = P*sin(phi)cos(theta) and Pz = P*cos(phi).
-
-Below is an image of the exponential distribution of masses for the training data.
-
-![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/Exp.png)
-
-And below is an image of the gaussian distribution of masses for the training data.
-
-![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/Gauss.png)
-
-The four vectors for both distributions are then concatenated together, and input into a neural network along with a classification vector which includes 0 for the exponential data pieces and 1 for the gaussian data pieces.
-
-One may wonder why the 3-momentum in the input data is even there.  That is because the neural network will be handed a lot of data, and it must distinguish which data is useful and which is not.
-
-One may also wonder why I did not use pytorch, and instead used TensorFlow.  That is a good question, however due to the large amount of data TensorFlow is a better option as it has faster compilation times [7].
-
-### Results
-
-The neural network was run on on training set of Ntrain = 1000000, and a test set of Ntest = 1000000.
-
-Below, we can see the percentages for the network correctly/incorrectly guessing each of the 1000000 test data pieces.
-
-![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/Result1.png)
-
-![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/Result2.png)
-
-As we can see, despite the large training set, the model is around 3/4 accurate, however it is better than a pure 50/50 guess.
-
-### Conclusion and Discussion
-
-This project is still in its preliminary phase, expect a lot more details and functionality added by the Final deadline!  The ultimate goal of this specific project is still under discussion.  Later on, this toy model will be able to identify particles independent of the particles mass.  This will be done by using an adversarial neural network, ie a competing neural network which will battle this one to obtain even better results. Things I could do are:
-
-1) Reproduce the results of this paper with a simpler model: https://arxiv.org/pdf/1703.03507.pdf
-
-2) Classify type of particle based off of information from real detectors
-
-3) Add complexities, such as generating many particles which decay and where particles are distributed
-
-4) Use radiation pattern from QCD to determine lighter from heavier particles
-
-5) Any other idea that's worth doing
-
-
-## Instructions
-
-### For Desktop Computer
-You will need to have Jupiter notebooks installed, and python 3 (complete with Matplotlib and Numpy modules), as well as TensorFlow.
-
-### For Raspberry pi 4
-
-To get this project running on a raspberry pi 4, you need to have Jupiter notebooks installed, python 3 (complete with Matplotlib and Numpy modules), TensorFlow,  as well as a Raspbin OS.  You will need a raspberry pi 4, its power supply cord, an ethernet cable and the necessary adaptors to fit the other end into your computer, a SD card and an SD card reader.
-
-1) First things first, install this raspberry pi imager on your computer: https://www.raspberrypi.org/software/
-This will allow you to download a OS (Operating system) onto your Raspberry pi 4.  Once you have this installed, place the SD card in the SD card reader, plug it into your computer, and place the OS onto your Raspberry pi 4.  Before disconnecting the SD card from your computer, place a blank file called ssh, with no file extension, onto the SD card.  This is to enable ssh.  Then, safely disconnect the SD card and place the SD card into your raspberry pi 4.
-
-2) Next, wire up the raspberry pi 4.  Plug the ethernet cable into the raspberry pi 4, and the other end into your computer.  Wire up the raspberry pi 4 power supply into either your computer or an outlet, depending on which cable you have.
-
-3) ssh into your raspberry pi 4. Open a terminal, and type ssh pi@raspberrypi.local
-The password is raspberry, and congratulations, you're in!
-
-To make things easier, using VNC viewer enables you to view the desktop for your raspberry pi 4, below are instructions for enabling it.
-
-4) Enable VNC viewer on your raspberry pi 4.  Once your ssh'ed in, run these lines of code: 
-
-sudo apt update
-
-sudo apt install realvnc-vnc-server realvnc-vnc-viewer
-
-sudo raspi-config
-
-Then navigate to Interfacing Options > VNC and select Yes, hit enter and finish.
-To avoid a common problem with a blank desktop, also change the resolution to max using sudo raspi-config
-
-Be sure to reboot using: sudo reboot
-
-5) Install VNC viewer from: https://www.realvnc.com/en/connect/download/viewer/
-
-6) Using VNC viewer, connect to 'pi@raspberrypi.local' using password raspberry.  Congratulations, you're in again!  You can also connect to wifi easily using VNC viewer, just click the wifi button on the desktop bar.
-
-For the purposes of this code, you can use either an ssh terminal or a VNC viewer terminal.
-
-7) Install python 3 using these lines of code:
-
-sudo apt update
-
-sudo apt install python3 idle3
-
-8) Install Jupiter notebook using this tutorial: https://www.instructables.com/Jupyter-Notebook-on-Raspberry-Pi/
-
-Reboot using: sudo reboot
-
-9) Install TensorFlow, the shortcut is fine, from this tutorial: https://qengineering.eu/install-tensorflow-2.1.0-on-raspberry-pi-4.html
-
-10) Now your all set to run this code on your raspberry pi 4!  Simply run these lines of code:
-
-git clone https://github.com/ubsuny/ParticleNN-Raspi4.git
-
-jupyter-notebook
-
-Navigate to the .ipynb file, and click run all!
-
-## References
-
-[1] "Hunting for the platypus particle", Fermilab, https://www.fnal.gov/pub/today/images/images12/CMSResult121012_Figure01.jpg
-
-[2] "Four-vectors in Relativity", HyperPhysics, http://hyperphysics.phy-astr.gsu.edu/hbase/Relativ/vec4.html
-
-[3] "AI, Deep Learning, and Neural Networks Explained", InnoArchiTech, https://www.innoarchitech.com/blog/artificial-intelligence-deep-learning-neural-networks-explained
-
-[4] Decorrelated Jet Substructure Tagging using Adversarial Neural Networks, https://arxiv.org/pdf/1703.03507.pdf
-
-[5] The rise of deep learning. CERNCOURIER. https://cerncourier.com/a/the-rise-of-deep-learning/
-
-[6] Identification of heavy, energetic, hadronically decaying particles using machine-learning techniques, The CMS Collaboration. https://arxiv.org/pdf/2004.08262.pdf
-
-[7] Is Facebook-backed PyTorch better than Google’s TensorFlow? Packt>. https://subscribe.packtpub.com/is-facebook-backed-pytorch-better-than-googles-tensorflow/
+---
+abstract: |
+  The goal of this work is to create a simple Particle Neural Network
+  toy model that uses machine learning to classify particle groups using
+  simulation data. Specifically, to determine lighter particles from
+  heavier particles in jet data. This project is related to work done in
+  Dr. Salvatore Rappoccio's research group at the University at Buffalo.
+author:
+- Chance Starr
+title: Particle Neural Network
+---
+
+# Introduction
+
+The goal of this project was to use machine learning tactics, neural
+networks, to do a form of jet reconstruction. The main goal to
+distinguish signal from background jets.
+
+Signal jets are heavier standard model particles that decay
+hadronically. They represent a Gaussian distribution. Background jets
+are light quarks and gluons, and represent an exponential distribution.
+
+However, for each individual particle, it is hard to tell whether it
+came from a Gaussian or exponential distribution. That is why we use
+machine learning to train a neural network on a large amount of training
+data. That way, when we request the classification of a single particle,
+we can get an answer as to which distribution it came from.
+
+# Background
+
+To begin, lets start with some definitions. Hadrons are particles
+containing two or three quarks/antiquarks. Either a quark anti-quark
+pair or three quarks or three anti-quarks. Familiar Hadrons being the
+proton and neutron. Quarks, which are the building blocks of Hadrons are
+short lived and can not exist alone. Therefore, we are forced to look at
+Hadrons in order to study quarks [@particleBook].
+
+In particle accelerators, such as the LHC (Large Hadron Collider)
+located at CERN in Geneva, Switzerland, Hadrons (protons or ions) are
+accelerated to near the speed of light and smashed into each other in
+order to break the particles themselves apart [@LHC].
+
+Jets result from Hadron-Hadron collisions. When a particle collision
+occurs in a particle accelerator, the particle pieces flash outward from
+the collision point in a spherical shape, called a jet [@Jets2]. The
+debris are the experimental signatures of quarks and gluons. When the
+collision occurs, hadronisation takes effect immediately afterwards
+leading to a collimated spray of Hadrons, which we call the jet [@Jets].
+The goal is to identify which particles are created in the collision,
+and especially to identify if new, undiscovered particles are present.
+
+![A representation of a proton-proton collision, resulting in a jet.
+Taken from [@Jets].](JetImage.png){#fig:jet width="50%"}
+
+These jets enter a detector. A general-purpose detector at CERN is the
+CMS, Compact Muon Solenoid [@CMS]. As the jet makes its way through the
+detector, it leaves signals in the tracker, electromagnetic calorimeter,
+and the hadronic calorimeter. This data is fed into algorithms to
+reconstruct the jet, which is what the current project is about.
+
+![A representation of the CMS detector at the LHC. Taken from
+[@Paper1].](Calorimeter.png){#fig:detectors width="50%"}
+
+# Theory
+
+This project is a joining of physics concepts (particle physics) and
+computer science tools (machine learning, programming). As such, the
+theory section is split into two parts to compensate the contrast of
+fields.
+
+## Physics Theory
+
+Jet reconstruction is taking the data from the detectors and discerning
+what actually took place during the collision, such as the particles
+created.
+
+A common problem encountered in jet reconstruction has to do with the
+nature of the detectors themselves. Hadron decay products entering the
+detectors can overlap, such that distinguishing them from a single
+particle becomes difficult. The solutions to these problems are called
+jet tagging techniques [@Paper2].
+
+Jet tagging is the process of identifying the particle that produced the
+jet. Identifying these particles makes distinguishing new physics from
+known particles much easier.
+
+The steps involved in jet reconstruction are to choose a jet algorithm
+that uses a metric to determine which particles it deems as clustered.
+Then, identify the centers of the jets. And finally, to decide which
+particles are included/excluded from the jet based off the jet algorithm
+chosen [@jetTagging].
+
+![A representation of a jet generated by the decay of a $d_o$ particle,
+taken from
+[@jetTagging].](Screen Shot 2021-05-04 at 8.06.45 AM.png){#fig:jetTagging
+width="50%"}
+
+To piece together the particles which started the jet based off of what
+information is available (what the detectors obtain), it is helpful to
+analyze the inner geometry of the jet.
+
+Jet substructure observables are the physical quantities measured that
+assist in reconstructing the jet's geometry. Examples of this are jet
+shape and jet mass. Jet shape uses the radius R of a jet and then
+subsections the jet into sub-jets with radius r, measuring the energy
+fraction r contained within R. This allows one insights into where the
+majority of the energy and momentum of the jet are concentrated. Jet
+mass is used to tell how focused a jet is by measuring the invariant
+mass of the particles contained in the jet [@jetTagging].
+
+$\tau_N$, which represents N-subjettiness, which uses jet shapes, is
+used to identify boosted hadronically-decaying objects, and when
+combined with invariant mass, an effective way to tag boosted objects
+and reject background jets [@subjettiness].
+
+Figure [4](#fig:SampleData){reference-type="ref"
+reference="fig:SampleData"} is a screen clip from CERN's Open Data
+platform. As can be seen, CERN has many algorithms already that identify
+the jet mass, angle, and momentum from the raw detector data.
+
+![A screen capture from CERN's Open Data Platform, listing some of the
+variables one can obtain from their website, based off of real jet data.
+Taken from [@sampleData].](SampleData.png){#fig:SampleData width="50%"}
+
+## Machine Learning Theory
+
+CERN does hundreds of millions of proton-proton collisions every second,
+producing 25 GB/s [@dataSize]. Due to the immensely large amount of data
+CERN generates regarding jets and particle collisions, machine learning
+is a powerful tool for us humans to be able to find what we are looking
+for. To this end, we use machine learning tactics.
+
+Neural Networks are essentially a form of machine learning, where the
+computer is able to make simple decisions and learn from its mistakes,
+unsupervised. The unsupervised part is very important, as a human going
+through all this information would take many lifetimes for a mere
+fraction of the data.
+
+![A representation of a Neural Network's layers, taken from
+[@NeuralNet].](NeuralNetwork.png){#fig:NN width="50%"}
+
+Figure [5](#fig:NN){reference-type="ref" reference="fig:NN"} shows a
+representation of a Neural Network's inner workings. Now, I shall
+explain what the pieces in this image mean. Let me begin by stating a
+neural network is first constructed, then trained, then tested before
+use. The first layer on the far left represents the inputs to the neural
+network. These could be vectors of numbers, images, audio clips,
+anything data related [@NeuralNet]. Whatever the data is, it will all be
+converted to numbers for reasons that will become apparent later on in
+this section.
+
+The next layer, the weights, are numbers associated with certain
+features of the inputs, dampening or amplifying certain features which
+the network deems as necessary for what it is learning about. These
+weights are varied during the training stage of a neural network and the
+process is automated. The user never has to set the weights themselves
+for most high level work as this is built into most generic neural
+network programs, such as tensorflow. The weights the neural network
+decides upon after training are then set and used for the test data set
+[@NeuralNet].
+
+The net input function sums all the inputs multiplied by there weights.
+This resulting single number is then feed into the activation function,
+which decides upon the classification based off of this single number.
+That classification is the output [@NeuralNet].
+
+An adversarial neural network is composed of two models, one base model,
+and one adversary model. This is a training technique, in which slightly
+altered data, made by the adversary model, is fed into the base model.
+This causes the base model to become more robust [@Adversarial].
+
+### Successful related work by CMS collaboration
+
+Here is a more complex neural network used for jet reconstruction.
+
+![ Neural Network used by CERN to locate anomalies in CMS data.
+[@NeuralNetCMS].](CMS-EXO-19-011_Figure_002.png){#fig:NNCMS width="50%"}
+
+On the far left are the inputs, which are fed into 1 dimensional
+convolution layers. These convolution layers act as filters, and
+highlight the locations and strengths of important features in the
+input. Next, the results of these convolution layers are all flattened
+into a single vector. The end result is a classification.
+
+This process is called forward propagation. Integrated into these
+networks is back propagation as well. Back propagation is a network
+training tactic, where we revisit the weights and biases of the networks
+to alter them in such a way as to produce better results. This is done
+by means of a cost function, where values further away from the expected
+value are penalized.
+
+This particular neural network is used by CERN to search for new exotic
+particles [@NeuralNetCMS].
+
+# Experimental set-up and procedure
+
+For this project, there are 5 input parameters per particle. Mass, the
+three Cartesian components of the momentum, and Tau. And two neural
+networks, one ordinary one and one adversarial one (which includes a
+base model).
+
+## The Neural Networks
+
+The testing and training data sets all contained a million simulation
+particles for each of the two distributions.
+
+The training data set was then fed into an ordinary neural network, and
+then a separate adversarial neural network.
+
+Once training was complete, the test data set was used to evaluate both
+neural networks.
+
+![The ordinary stand-alone neural network model for this
+project.](OrdinaryNN.png){#fig:ModelO width="50%"}
+
+![The base model used for adversarial model for this
+project.](Screen Shot 2021-05-03 at 10.00.17 PM.png){#fig:ModelA
+width="50%"}
+
+![The adversarial model used for this
+project.](Screen Shot 2021-05-03 at 9.59.48 PM.png){#fig:ModelB
+width="50%"}
+
+These images (Figures [7](#fig:ModelO){reference-type="ref"
+reference="fig:ModelO"}, [8](#fig:ModelA){reference-type="ref"
+reference="fig:ModelA"} and [9](#fig:ModelB){reference-type="ref"
+reference="fig:ModelB"}) are the models used in this project. Figure
+[7](#fig:ModelO){reference-type="ref" reference="fig:ModelO"} is the
+ordinary neural network which is stand-alone, meaning it produces its
+own results independently. Figure [8](#fig:ModelA){reference-type="ref"
+reference="fig:ModelA"} is the base model, where the five input
+parameter layers are concatenated into a single layer, then run through
+4 hidden layers before being flattened, sent to the activation function,
+and then a classification is outputted. Figure
+[9](#fig:ModelB){reference-type="ref" reference="fig:ModelB"} is the
+adversary for the base model, which competes with the base model to
+produce better results. The adversary model will produce slightly
+different results in order to try to fool the base model during
+training, resulting in a more robust neural network.
+
+## The Inputs
+
+The five inputs to the neural networks are the masses, the three
+Cartesian coordinates of the momentum, and Tau.
+
+The three momentum components were drawn with a constant value for the
+magnitude of the momentum. Theta and Phi were drawn from a uniform
+distribution. This makes the momentum vectors form a sphere, where the
+particles' momentum is on the surface of the sphere.
+
+![3-Momentum. Forms a hollow sphere as all particles have constant
+momentum.](Momentum.png){#fig:momentum width="50%"}
+
+The masses were pulled from either an exponential or a Gaussian
+distribution. This is the classification factor for the Neural Network.
+The neural networks will return a number for each simulation particle,
+indicating whether the mass of it came from the exponential or Gaussian
+distribution.
+
+![Mass Distributions used in the training data set. The testing data set
+uses the same program to generate another with random
+numbers.](Mass.png){#fig:mass width="50%"}
+
+Tau is a measure of N-subjettiness, which measures how many sub-jets are
+in a jet. Tau was drawn from two different exponential distributions,
+one for each classification.
+
+![Tau Distributions used in the training data set. The testing data set
+uses the same program to generate another with random
+numbers.](Tau.png){#fig:tau width="50%"}
+
+# Results
+
+The results of this project can be seen in Figures
+[13](#fig:results){reference-type="ref" reference="fig:results"} and
+[14](#fig:compare){reference-type="ref" reference="fig:compare"}.
+
+Figure [13](#fig:results){reference-type="ref" reference="fig:results"}
+is a printout of the program. It shows the percent correct and incorrect
+classifications of either Exponential or Gaussian for both neural
+network models, the ordinary neural network and the adversarial neural
+network. These results were run with a testing and training data size of
+1 million per the two distributions.
+
+![Results. This is a print out from the program of the percent correct
+and incorrect classifications of both models and both distributions per
+model.](Results.png){#fig:results width="50%"}
+
+From Figure [13](#fig:results){reference-type="ref"
+reference="fig:results"}, a summary of the results from both neural
+networks for both distributions. Both have around the same accuracy for
+the test data set of between 78.13 percent and 80.25 percent accuracy.
+However, the adversarial neural network has a smaller range of values
+for the correct predictions, a range spanning 0.35 percent between the
+two distributions being correctly predicted, as opposed to the normal
+neural network having a range of 2.12 percent accuracy between correctly
+predicting a exponential vs a Gaussian distribution. Across all runs,
+the adversarial neural network had a smaller range of accuracy
+difference between the two distributions over the ordinary neural
+network. For all runs, the range of accuracy of the adversarial neural
+network is contained within the range of the ordinary neural network.
+Also, the ordinary neural network was better at predicting the
+classification of an exponential distribution across all runs.
+
+![Comparison between models, incorrect classification results, run for
+varies sizes of training and testing data
+sets.](CompareIncorrect.png){#fig:compare width="50%"}
+
+Figure [14](#fig:compare){reference-type="ref" reference="fig:compare"}
+is the results of computing these percent errors for N = \[100, 250,
+500, 750, 1000, 2500, 5000, 7500, 10000, 25000, 50000, 75000, 100000,
+250000, 500000, 750000, 1000000\], and plotting N vs percent error of
+incorrect classifications for each model and distribution.
+
+As can be seen in Figure [14](#fig:compare){reference-type="ref"
+reference="fig:compare"}, for small data set sizes the adversarial
+network does a better job than the ordinary neural network. The
+adversarial neural network also has a smaller range of accuracy at 1
+million particles per distribution than the ordinary neural network, as
+can be confirmed when looking at the spacing of the lines on the far
+right.
+
+# Summary and Conclusions
+
+In conclusion, Neural Networks are a very powerful tool that can be
+applied to High Energy Particle Physics problems, such as jet
+reconstruction. By reconstructing jets, and finding the particles that
+originated the jet, new physics can be discovered.
+
+Neural Networks have many different models and can be applied in a
+number of different ways. As such, exploring these options will be
+beneficial in scientific research.
