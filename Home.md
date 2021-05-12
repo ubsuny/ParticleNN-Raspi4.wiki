@@ -1,5 +1,7 @@
 # Welcome to the ParticleNN-Raspi4 wiki!
 
+[Project Paper](files/TermPaper.pdf "Project Paper PDF")
+
 This project was designed for the course Compuational Physics II at the University at Buffalo, and is related to work done in Professor Salvatore Rappoccio's research group.  The goal of this work is to develop a Particle Neural Network toy model that uses machine learning to find anomaly's in CERN's massive amount of particle collision data.  The ultimate goal is to develop new physics, by determining which particles are known, we can distinguish known particles from unknown ones.
 
 
