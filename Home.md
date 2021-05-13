@@ -20,19 +20,19 @@ However, for each individual particle, it is hard to tell whether it came from a
 ## Background
 To begin, lets start with some definitions.
 Hadrons are particles containing two or three quarks/antiquarks.  Either a quark anti-quark pair or three quarks or three anti-quarks.  Familiar Hadrons being the proton and neutron.
-Quarks, which are the building blocks of Hadrons are short lived and can not exist alone.  Therefore, we are forced to look at Hadrons in order to study quarks \cite{particleBook}.
+Quarks, which are the building blocks of Hadrons are short lived and can not exist alone.  Therefore, we are forced to look at Hadrons in order to study quarks [1].
 
-In particle accelerators, such as the LHC (Large Hadron Collider) located at CERN in Geneva, Switzerland, Hadrons (protons or ions) are accelerated to near the speed of light and smashed into each other in order to break the particles themselves apart \cite{LHC}.
+In particle accelerators, such as the LHC (Large Hadron Collider) located at CERN in Geneva, Switzerland, Hadrons (protons or ions) are accelerated to near the speed of light and smashed into each other in order to break the particles themselves apart [2].
 
-Jets result from Hadron-Hadron collisions.  When a particle collision occurs in a particle accelerator, the particle pieces flash outward from the collision point in a spherical shape, called a jet \cite{Jets2}.  The debris are the experimental signatures of quarks and gluons. When the collision occurs, hadronisation takes effect immediately afterwards leading to a collimated spray of Hadrons, which we call the jet \cite{Jets}.  The goal is to identify which particles are created in the collision, and especially to identify if new, undiscovered particles are present.
+Jets result from Hadron-Hadron collisions.  When a particle collision occurs in a particle accelerator, the particle pieces flash outward from the collision point in a spherical shape, called a jet [11].  The debris are the experimental signatures of quarks and gluons. When the collision occurs, hadronisation takes effect immediately afterwards leading to a collimated spray of Hadrons, which we call the jet [9].  The goal is to identify which particles are created in the collision, and especially to identify if new, undiscovered particles are present.
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/JetImage.png)
-**A representation of a proton-proton collision, resulting in a jet. Taken from \cite{Jets}.**
+**A representation of a proton-proton collision, resulting in a jet. Taken from [9].**
 
-These jets enter a detector.  A general-purpose detector at CERN is the CMS, Compact Muon Solenoid \cite{CMS}. As the jet makes its way through the detector, it leaves signals in the tracker, electromagnetic calorimeter, and the hadronic calorimeter.  This data is fed into algorithms to reconstruct the jet, which is what the current project is about.
+These jets enter a detector.  A general-purpose detector at CERN is the CMS, Compact Muon Solenoid [3]. As the jet makes its way through the detector, it leaves signals in the tracker, electromagnetic calorimeter, and the hadronic calorimeter.  This data is fed into algorithms to reconstruct the jet, which is what the current project is about.
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/Calorimeter.png)
-**A representation of the CMS detector at the LHC.  Taken from \cite{Paper1}.**
+**A representation of the CMS detector at the LHC.  Taken from [4].**
 
 ## Theory
 This project is a joining of physics concepts (particle physics) and computer science tools (machine learning, programming).  As such, the theory section is split into two parts to compensate the contrast of fields.
@@ -40,58 +40,58 @@ This project is a joining of physics concepts (particle physics) and computer sc
 ### Physics Theory
 Jet reconstruction is taking the data from the detectors and discerning what actually took place during the collision, such as the particles created. 
 
-A common problem encountered in jet reconstruction has to do with the nature of the detectors themselves.  Hadron decay products entering the detectors can overlap, such that distinguishing them from a single particle becomes difficult.  The solutions to these problems are called jet tagging techniques \cite{Paper2}.
+A common problem encountered in jet reconstruction has to do with the nature of the detectors themselves.  Hadron decay products entering the detectors can overlap, such that distinguishing them from a single particle becomes difficult.  The solutions to these problems are called jet tagging techniques [5].
 
 Jet tagging is the process of identifying the particle that produced the jet.  Identifying these particles makes distinguishing new physics from known particles much easier.  
 
-The steps involved in jet reconstruction are to choose a jet algorithm that uses a metric to determine which particles it deems as clustered.  Then, identify the centers of the jets.  And finally, to decide which particles are included/excluded from the jet based off the jet algorithm chosen \cite{jetTagging}.
+The steps involved in jet reconstruction are to choose a jet algorithm that uses a metric to determine which particles it deems as clustered.  Then, identify the centers of the jets.  And finally, to decide which particles are included/excluded from the jet based off the jet algorithm chosen [10].
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/JetTag.png)
-**A representation of a jet generated by the decay of a $d_o$ particle, taken from \cite{jetTagging}.**
+**A representation of a jet generated by the decay of a $d_o$ particle, taken from [10].**
 
 To piece together the particles which started the jet based off of what information is available (what the detectors obtain), it is helpful to analyze the inner geometry of the jet.
 
-Jet substructure observables are the physical quantities measured that assist in reconstructing the jet's geometry.  Examples of this are jet shape and jet mass.  Jet shape uses the radius R of a jet and then subsections the jet into sub-jets with radius r, measuring the energy fraction r contained within R.  This allows one insights into where the majority of the energy and momentum of the jet are concentrated.  Jet mass is used to tell how focused a jet is by measuring the invariant mass of the particles contained in the jet \cite{jetTagging}.
+Jet substructure observables are the physical quantities measured that assist in reconstructing the jet's geometry.  Examples of this are jet shape and jet mass.  Jet shape uses the radius R of a jet and then subsections the jet into sub-jets with radius r, measuring the energy fraction r contained within R.  This allows one insights into where the majority of the energy and momentum of the jet are concentrated.  Jet mass is used to tell how focused a jet is by measuring the invariant mass of the particles contained in the jet [10].
 
-$\tau_N$, which represents N-subjettiness, which uses jet shapes, is used to identify boosted hadronically-decaying objects, and when combined with invariant mass, an effective way to tag boosted objects and reject background jets \cite{subjettiness}.
+$\tau_N$, which represents N-subjettiness, which uses jet shapes, is used to identify boosted hadronically-decaying objects, and when combined with invariant mass, an effective way to tag boosted objects and reject background jets [13].
 
 Figure \ref{fig:SampleData} is a screen clip from CERN's Open Data platform.  As can be seen, CERN has many algorithms already that identify the jet mass, angle, and momentum from the raw detector data.
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/SampleData.png)
-**A screen capture from CERN's Open Data Platform, listing some of the variables one can obtain from their website, based off of real jet data.  Taken from \cite{sampleData}.**
+**A screen capture from CERN's Open Data Platform, listing some of the variables one can obtain from their website, based off of real jet data.  Taken from [12].**
 
 
 
 ### Machine Learning Theory
-CERN does hundreds of millions of proton-proton collisions every second, producing 25 GB/s \cite{dataSize}.  Due to the immensely large amount of data CERN generates regarding jets and particle collisions, machine learning is a powerful tool for us humans to be able to find what we are looking for.  To this end, we use machine learning tactics.
+CERN does hundreds of millions of proton-proton collisions every second, producing 25 GB/s [6].  Due to the immensely large amount of data CERN generates regarding jets and particle collisions, machine learning is a powerful tool for us humans to be able to find what we are looking for.  To this end, we use machine learning tactics.
 
 Neural Networks are essentially a form of machine learning, where the computer is able to make simple decisions and learn from its mistakes, unsupervised. The unsupervised part is very important, as a human going through all this information would take many lifetimes for a mere fraction of the data. 
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/NeuralNetwork.png)
-**A representation of a Neural Network's layers, taken from \cite{NeuralNet}.**
+**A representation of a Neural Network's layers, taken from [7].**
 
 Figure \ref{fig:NN} shows a representation of a Neural Network's inner workings. Now, I shall explain what the pieces in this image mean.  Let me begin by stating a neural network is first constructed, then trained, then tested before use.
-The first layer on the far left represents the inputs to the neural network.  These could be vectors of numbers, images, audio clips, anything data related \cite{NeuralNet}.  Whatever the data is, it will all be converted to numbers for reasons that will become apparent later on in this section.
+The first layer on the far left represents the inputs to the neural network.  These could be vectors of numbers, images, audio clips, anything data related [7].  Whatever the data is, it will all be converted to numbers for reasons that will become apparent later on in this section.
 
-The next layer, the weights, are numbers associated with certain features of the inputs, dampening or amplifying certain features which the network deems as necessary for what it is learning about.  These weights are varied during the training stage of a neural network and the process is automated.  The user never has to set the weights themselves for most high level work as this is built into most generic neural network programs, such as tensorflow.  The weights the neural network decides upon after training are then set and used for the test data set \cite{NeuralNet}.
+The next layer, the weights, are numbers associated with certain features of the inputs, dampening or amplifying certain features which the network deems as necessary for what it is learning about.  These weights are varied during the training stage of a neural network and the process is automated.  The user never has to set the weights themselves for most high level work as this is built into most generic neural network programs, such as tensorflow.  The weights the neural network decides upon after training are then set and used for the test data set [7].
 
 The net input function sums all the inputs multiplied by there weights.  This resulting single number is then feed into the activation function, which decides upon the classification based off of this single number.  That classification is the output  \cite{NeuralNet}.
 
-An adversarial neural network is composed of two models, one base model, and one adversary model.  This is a training technique, in which slightly altered data, made by the adversary model, is fed into the base model.  This causes the base model to become more robust \cite{Adversarial}.
+An adversarial neural network is composed of two models, one base model, and one adversary model.  This is a training technique, in which slightly altered data, made by the adversary model, is fed into the base model.  This causes the base model to become more robust [14].
 
 ### Successful related work by CMS collaboration
 
 Here is a more complex neural network used for jet reconstruction.
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/CMS-EXO-19-011_Figure_002.png)
-**Neural Network used by CERN to locate anomalies in CMS data. \cite{NeuralNetCMS}.**
+**Neural Network used by CERN to locate anomalies in CMS data [8].**
 
 
 On the far left are the inputs, which are fed into 1 dimensional convolution layers.  These convolution layers act as filters, and highlight the locations and strengths of important features in the input.  Next, the results of these convolution layers are all flattened into a single vector.  The end result is a classification.  
 
 This process is called forward propagation.  Integrated into these networks is back propagation as well.  Back propagation is a network training tactic, where we revisit the weights and biases of the networks to alter them in such a way as to produce better results.  This is done by means of a cost function, where values further away from the expected value are penalized.
 
-This particular neural network is used by CERN to search for new exotic particles \cite{NeuralNetCMS}.
+This particular neural network is used by CERN to search for new exotic particles [8].
 
 
 ## Experimental set-up and procedure
@@ -173,48 +173,34 @@ In conclusion, Neural Networks are a very powerful tool that can be applied to H
 Neural Networks have many different models and can be applied in a number of different ways.  As such, exploring these options will be beneficial in scientific research. 
 
 ## References
+	 
+[1] Martin, Brian and Graham Shaw. {\em Nuclear and Particle Physics: An Introduction}. Wiley Publishing, 3rd edition, 2019.
 	
-	\bibitem{particleBook} 
-	Martin, Brian and Graham Shaw. {\em Nuclear and Particle Physics: An Introduction}. Wiley Publishing, 3rd edition, 2019.
+[2] "Facts and figures about the LHC", CERN, https://home.cern/resources/faqs/facts-and-figures-about-lhc
 	
-	\bibitem{LHC} 
-	"Facts and figures about the LHC", CERN, https://home.cern/resources/faqs/facts-and-figures-about-lhc
+[3] "CMS", CERN, https://home.cern/science/experiments/cms
 	
-	\bibitem{CMS}
-	"CMS", CERN, https://home.cern/science/experiments/cms
+[4] "Deep learning in jet reconstruction at CMS", Markus Stoye1 on behalf of the CMS collaboration. https://indico.cern.ch/event/567550/papers/2629600/files/5888-ACAT.pdf
 	
-	\bibitem{Paper1}
-	"Deep learning in jet reconstruction at CMS", Markus Stoye1 on behalf of the CMS collaboration. https://indico.cern.ch/event/567550/papers/2629600/files/5888-ACAT.pdf
+[5] Decorrelated Jet Substructure Tagging using Adversarial Neural Networks, https://arxiv.org/pdf/1703.03507.pdf
 	
-	\bibitem{Paper2}
-	Decorrelated Jet Substructure Tagging using Adversarial Neural Networks, https://arxiv.org/pdf/1703.03507.pdf
+[6] The rise of deep learning. CERNCOURIER. https://cerncourier.com/a/the-rise-of-deep-learning/
 	
-	\bibitem{dataSize}
-	The rise of deep learning. CERNCOURIER. https://cerncourier.com/a/the-rise-of-deep-learning/
-	
-	\bibitem{NeuralNet}
-	"A Beginner's Guide to Neural Networks and Deep Learning", https://wiki.pathmind.com/neural-network
+[7] "A Beginner's Guide to Neural Networks and Deep Learning", https://wiki.pathmind.com/neural-network
 
-	\bibitem{NeuralNetCMS}
-	USING ARTIFICIAL INTELLIGENCE TO SEARCH FOR NEW EXOTIC PARTICLES, CMS Collaboration, https://cms.cern/news/using-artificial-intelligence-search-new-exotic-particles
+[8] USING ARTIFICIAL INTELLIGENCE TO SEARCH FOR NEW EXOTIC PARTICLES, CMS Collaboration, https://cms.cern/news/using-artificial-intelligence-search-new-exotic-particles
 	
-	\bibitem{Jets}
-	"JETS AT CMS AND THE DETERMINATION OF THEIR ENERGY SCALE", CERN, https://cms.cern/news/jets-cms-and-determination-their-energy-scale
+[9] "JETS AT CMS AND THE DETERMINATION OF THEIR ENERGY SCALE", CERN, https://cms.cern/news/jets-cms-and-determination-their-energy-scale
 	
-	\bibitem{jetTagging}
-	"Jets aren’t just a game of tag anymore", Matthew Baumgart, Adam Leibovich, Thomas Mehen, and Ira Rothstein, https://www.particlebites.com/?p=4007
+[10] "Jets aren’t just a game of tag anymore", Matthew Baumgart, Adam Leibovich, Thomas Mehen, and Ira Rothstein, https://www.particlebites.com/?p=4007
 	
-	\bibitem{Jets2}
-	"Hunting for the platypus particle", Fermilab, https://www.fnal.gov/pub/today/images/
+[11] "Hunting for the platypus particle", Fermilab, https://www.fnal.gov/pub/today/images/
 	images12/CMSResult121012\_Figure01.jpg
 	
-	\bibitem{sampleData}
-	Open Data CERN. "Sample with jet properties for jet-flavor and other jet-related ML studies JetNTuple_QCD_RunII_13TeV_MC", Kallonen, Kimmo, http://opendata.cern.ch/record/12100.
+[12] Open Data CERN. "Sample with jet properties for jet-flavor and other jet-related ML studies JetNTuple_QCD_RunII_13TeV_MC", Kallonen, Kimmo, http://opendata.cern.ch/record/12100.
 	
-	\bibitem{subjettiness}
-    "Identifying Boosted Objects with N-subjettiness", Jesse Thaler and Ken Van Tilburg, https://arxiv.org/pdf/1011.2268.pdf
+[13] "Identifying Boosted Objects with N-subjettiness", Jesse Thaler and Ken Van Tilburg, https://arxiv.org/pdf/1011.2268.pdf
     
-    \bibitem{Adversarial}
-    Adversarial regularization for image classification, https://www.tensorflow.org/
+[14] Adversarial regularization for image classification, https://www.tensorflow.org/
     neural_structured_learning/tutorials/adversarial_keras_cnn_mnist
 
