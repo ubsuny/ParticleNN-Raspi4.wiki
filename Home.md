@@ -1,332 +1,266 @@
----
-abstract: |
-  The goal of this work is to create a simple Particle Neural Network
-  toy model that uses machine learning to classify particle groups using
-  simulation data. Specifically, to determine lighter particles from
-  heavier particles in jet data. This project is related to work done in
-  Dr. Salvatore Rappoccio's research group at the University at Buffalo.
-author:
-- Chance Starr
-title: Particle Neural Network
----
+#Jet Classification using Neural Networks#
+Chance Starr
 
-# Introduction
+\begin{abstract}
 
-The goal of this project was to use machine learning tactics, neural
-networks, to do a form of jet reconstruction. The main goal to
-distinguish signal from background jets.
+The goal of this work is to create a simple Particle Neural Network toy model that uses machine learning to classify particle groups using simulation data.  Specifically, to determine lighter particles from heavier particles in jet data. Three different neural networks were compared.  This project is related to work done in Dr. Salvatore Rappoccio's research group at the University at Buffalo.
+\end{abstract}
 
-Signal jets are heavier standard model particles that decay
-hadronically. They represent a Gaussian distribution. Background jets
-are light quarks and gluons, and represent an exponential distribution.
 
-However, for each individual particle, it is hard to tell whether it
-came from a Gaussian or exponential distribution. That is why we use
-machine learning to train a neural network on a large amount of training
-data. That way, when we request the classification of a single particle,
-we can get an answer as to which distribution it came from.
+\section{Introduction}
+The goal of this project was to use machine learning tactics, neural networks, to do a form of jet reconstruction.  The main goal to distinguish signal from background jets.
 
-# Background
+Signal jets are heavier standard model particles that decay hadronically.  They represent a Gaussian distribution. Background jets are light quarks and gluons, and represent an exponential distribution.
 
-To begin, lets start with some definitions. Hadrons are particles
-containing two or three quarks/antiquarks. Either a quark anti-quark
-pair or three quarks or three anti-quarks. Familiar Hadrons being the
-proton and neutron. Quarks, which are the building blocks of Hadrons are
-short lived and can not exist alone. Therefore, we are forced to look at
-Hadrons in order to study quarks [@particleBook].
+However, for each individual particle, it is hard to tell whether it came from a Gaussian or exponential distribution.  That is why we use machine learning to train a neural network on a large amount of training data.  That way, when we request the classification of a single particle, we can get an answer as to which distribution it came from.
 
-In particle accelerators, such as the LHC (Large Hadron Collider)
-located at CERN in Geneva, Switzerland, Hadrons (protons or ions) are
-accelerated to near the speed of light and smashed into each other in
-order to break the particles themselves apart [@LHC].
 
-Jets result from Hadron-Hadron collisions. When a particle collision
-occurs in a particle accelerator, the particle pieces flash outward from
-the collision point in a spherical shape, called a jet [@Jets2]. The
-debris are the experimental signatures of quarks and gluons. When the
-collision occurs, hadronisation takes effect immediately afterwards
-leading to a collimated spray of Hadrons, which we call the jet [@Jets].
-The goal is to identify which particles are created in the collision,
-and especially to identify if new, undiscovered particles are present.
+\section{Background}
+To begin, lets start with some definitions.
+Hadrons are particles containing two or three quarks/antiquarks.  Either a quark anti-quark pair or three quarks or three anti-quarks.  Familiar Hadrons being the proton and neutron.
+Quarks, which are the building blocks of Hadrons are short lived and can not exist alone.  Therefore, we are forced to look at Hadrons in order to study quarks \cite{particleBook}.
 
-![A representation of a proton-proton collision, resulting in a jet.
-Taken from [@Jets].](JetImage.png){#fig:jet width="50%"}
+In particle accelerators, such as the LHC (Large Hadron Collider) located at CERN in Geneva, Switzerland, Hadrons (protons or ions) are accelerated to near the speed of light and smashed into each other in order to break the particles themselves apart \cite{LHC}.
 
-These jets enter a detector. A general-purpose detector at CERN is the
-CMS, Compact Muon Solenoid [@CMS]. As the jet makes its way through the
-detector, it leaves signals in the tracker, electromagnetic calorimeter,
-and the hadronic calorimeter. This data is fed into algorithms to
-reconstruct the jet, which is what the current project is about.
+Jets result from Hadron-Hadron collisions.  When a particle collision occurs in a particle accelerator, the particle pieces flash outward from the collision point in a spherical shape, called a jet \cite{Jets2}.  The debris are the experimental signatures of quarks and gluons. When the collision occurs, hadronisation takes effect immediately afterwards leading to a collimated spray of Hadrons, which we call the jet \cite{Jets}.  The goal is to identify which particles are created in the collision, and especially to identify if new, undiscovered particles are present.
 
-![A representation of the CMS detector at the LHC. Taken from
-[@Paper1].](Calorimeter.png){#fig:detectors width="50%"}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\textwidth]{JetImage.png}
+\caption{A representation of a proton-proton collision, resulting in a jet. Taken from \cite{Jets}.}
+\label{fig:jet}
+\end{figure}
 
-# Theory
+These jets enter a detector.  A general-purpose detector at CERN is the CMS, Compact Muon Solenoid \cite{CMS}. As the jet makes its way through the detector, it leaves signals in the tracker, electromagnetic calorimeter, and the hadronic calorimeter.  This data is fed into algorithms to reconstruct the jet, which is what the current project is about.
 
-This project is a joining of physics concepts (particle physics) and
-computer science tools (machine learning, programming). As such, the
-theory section is split into two parts to compensate the contrast of
-fields.
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.5\textwidth]{Calorimeter.png}
+\caption{A representation of the CMS detector at the LHC.  Taken from \cite{Paper1}.}
+\label{fig:detectors}
+\end{figure}
 
-## Physics Theory
+\section{Theory}
+This project is a joining of physics concepts (particle physics) and computer science tools (machine learning, programming).  As such, the theory section is split into two parts to compensate the contrast of fields.
 
-Jet reconstruction is taking the data from the detectors and discerning
-what actually took place during the collision, such as the particles
-created.
+\subsection{Physics Theory}
+Jet reconstruction is taking the data from the detectors and discerning what actually took place during the collision, such as the particles created. 
 
-A common problem encountered in jet reconstruction has to do with the
-nature of the detectors themselves. Hadron decay products entering the
-detectors can overlap, such that distinguishing them from a single
-particle becomes difficult. The solutions to these problems are called
-jet tagging techniques [@Paper2].
+A common problem encountered in jet reconstruction has to do with the nature of the detectors themselves.  Hadron decay products entering the detectors can overlap, such that distinguishing them from a single particle becomes difficult.  The solutions to these problems are called jet tagging techniques \cite{Paper2}.
 
-Jet tagging is the process of identifying the particle that produced the
-jet. Identifying these particles makes distinguishing new physics from
-known particles much easier.
+Jet tagging is the process of identifying the particle that produced the jet.  Identifying these particles makes distinguishing new physics from known particles much easier.  
 
-The steps involved in jet reconstruction are to choose a jet algorithm
-that uses a metric to determine which particles it deems as clustered.
-Then, identify the centers of the jets. And finally, to decide which
-particles are included/excluded from the jet based off the jet algorithm
-chosen [@jetTagging].
+The steps involved in jet reconstruction are to choose a jet algorithm that uses a metric to determine which particles it deems as clustered.  Then, identify the centers of the jets.  And finally, to decide which particles are included/excluded from the jet based off the jet algorithm chosen \cite{jetTagging}.
 
-![A representation of a jet generated by the decay of a $d_o$ particle,
-taken from
-[@jetTagging].](Screen Shot 2021-05-04 at 8.06.45 AM.png){#fig:jetTagging
-width="50%"}
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.5\textwidth]{Screen Shot 2021-05-04 at 8.06.45 AM.png}
+\caption{A representation of a jet generated by the decay of a $d_o$ particle, taken from \cite{jetTagging}.}
+\label{fig:jetTagging}
+\end{figure}
 
-To piece together the particles which started the jet based off of what
-information is available (what the detectors obtain), it is helpful to
-analyze the inner geometry of the jet.
+To piece together the particles which started the jet based off of what information is available (what the detectors obtain), it is helpful to analyze the inner geometry of the jet.
 
-Jet substructure observables are the physical quantities measured that
-assist in reconstructing the jet's geometry. Examples of this are jet
-shape and jet mass. Jet shape uses the radius R of a jet and then
-subsections the jet into sub-jets with radius r, measuring the energy
-fraction r contained within R. This allows one insights into where the
-majority of the energy and momentum of the jet are concentrated. Jet
-mass is used to tell how focused a jet is by measuring the invariant
-mass of the particles contained in the jet [@jetTagging].
+Jet substructure observables are the physical quantities measured that assist in reconstructing the jet's geometry.  Examples of this are jet shape and jet mass.  Jet shape uses the radius R of a jet and then subsections the jet into sub-jets with radius r, measuring the energy fraction r contained within R.  This allows one insights into where the majority of the energy and momentum of the jet are concentrated.  Jet mass is used to tell how focused a jet is by measuring the invariant mass of the particles contained in the jet \cite{jetTagging}.
 
-$\tau_N$, which represents N-subjettiness, which uses jet shapes, is
-used to identify boosted hadronically-decaying objects, and when
-combined with invariant mass, an effective way to tag boosted objects
-and reject background jets [@subjettiness].
+$\tau_N$, which represents N-subjettiness, which uses jet shapes, is used to identify boosted hadronically-decaying objects, and when combined with invariant mass, an effective way to tag boosted objects and reject background jets \cite{subjettiness}.
 
-Figure [4](#fig:SampleData){reference-type="ref"
-reference="fig:SampleData"} is a screen clip from CERN's Open Data
-platform. As can be seen, CERN has many algorithms already that identify
-the jet mass, angle, and momentum from the raw detector data.
+Figure \ref{fig:SampleData} is a screen clip from CERN's Open Data platform.  As can be seen, CERN has many algorithms already that identify the jet mass, angle, and momentum from the raw detector data.
 
-![A screen capture from CERN's Open Data Platform, listing some of the
-variables one can obtain from their website, based off of real jet data.
-Taken from [@sampleData].](SampleData.png){#fig:SampleData width="50%"}
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.5\textwidth]{SampleData.png}
+\caption{A screen capture from CERN's Open Data Platform, listing some of the variables one can obtain from their website, based off of real jet data.  Taken from \cite{sampleData}.}
+\label{fig:SampleData}
+\end{figure}
 
-## Machine Learning Theory
 
-CERN does hundreds of millions of proton-proton collisions every second,
-producing 25 GB/s [@dataSize]. Due to the immensely large amount of data
-CERN generates regarding jets and particle collisions, machine learning
-is a powerful tool for us humans to be able to find what we are looking
-for. To this end, we use machine learning tactics.
 
-Neural Networks are essentially a form of machine learning, where the
-computer is able to make simple decisions and learn from its mistakes,
-unsupervised. The unsupervised part is very important, as a human going
-through all this information would take many lifetimes for a mere
-fraction of the data.
+\subsection{Machine Learning Theory}
+CERN does hundreds of millions of proton-proton collisions every second, producing 25 GB/s \cite{dataSize}.  Due to the immensely large amount of data CERN generates regarding jets and particle collisions, machine learning is a powerful tool for us humans to be able to find what we are looking for.  To this end, we use machine learning tactics.
 
-![A representation of a Neural Network's layers, taken from
-[@NeuralNet].](NeuralNetwork.png){#fig:NN width="50%"}
+Neural Networks are essentially a form of machine learning, where the computer is able to make simple decisions and learn from its mistakes, unsupervised. The unsupervised part is very important, as a human going through all this information would take many lifetimes for a mere fraction of the data. 
 
-Figure [5](#fig:NN){reference-type="ref" reference="fig:NN"} shows a
-representation of a Neural Network's inner workings. Now, I shall
-explain what the pieces in this image mean. Let me begin by stating a
-neural network is first constructed, then trained, then tested before
-use. The first layer on the far left represents the inputs to the neural
-network. These could be vectors of numbers, images, audio clips,
-anything data related [@NeuralNet]. Whatever the data is, it will all be
-converted to numbers for reasons that will become apparent later on in
-this section.
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.5\textwidth]{NeuralNetwork.png}
+\caption{A representation of a Neural Network's layers, taken from \cite{NeuralNet}.}
+\label{fig:NN}
+\end{figure}
 
-The next layer, the weights, are numbers associated with certain
-features of the inputs, dampening or amplifying certain features which
-the network deems as necessary for what it is learning about. These
-weights are varied during the training stage of a neural network and the
-process is automated. The user never has to set the weights themselves
-for most high level work as this is built into most generic neural
-network programs, such as tensorflow. The weights the neural network
-decides upon after training are then set and used for the test data set
-[@NeuralNet].
+Figure \ref{fig:NN} shows a representation of a Neural Network's inner workings. Now, I shall explain what the pieces in this image mean.  Let me begin by stating a neural network is first constructed, then trained, then tested before use.
+The first layer on the far left represents the inputs to the neural network.  These could be vectors of numbers, images, audio clips, anything data related \cite{NeuralNet}.  Whatever the data is, it will all be converted to numbers for reasons that will become apparent later on in this section.
 
-The net input function sums all the inputs multiplied by there weights.
-This resulting single number is then feed into the activation function,
-which decides upon the classification based off of this single number.
-That classification is the output [@NeuralNet].
+The next layer, the weights, are numbers associated with certain features of the inputs, dampening or amplifying certain features which the network deems as necessary for what it is learning about.  These weights are varied during the training stage of a neural network and the process is automated.  The user never has to set the weights themselves for most high level work as this is built into most generic neural network programs, such as tensorflow.  The weights the neural network decides upon after training are then set and used for the test data set \cite{NeuralNet}.
 
-An adversarial neural network is composed of two models, one base model,
-and one adversary model. This is a training technique, in which slightly
-altered data, made by the adversary model, is fed into the base model.
-This causes the base model to become more robust [@Adversarial].
+The net input function sums all the inputs multiplied by there weights.  This resulting single number is then feed into the activation function, which decides upon the classification based off of this single number.  That classification is the output  \cite{NeuralNet}.
 
-### Successful related work by CMS collaboration
+An adversarial neural network is composed of two models, one base model, and one adversary model.  This is a training technique, in which slightly altered data, made by the adversary model, is fed into the base model.  This causes the base model to become more robust \cite{Adversarial}.
+
+\subsubsection{Successful related work by CMS collaboration}
 
 Here is a more complex neural network used for jet reconstruction.
 
-![ Neural Network used by CERN to locate anomalies in CMS data.
-[@NeuralNetCMS].](CMS-EXO-19-011_Figure_002.png){#fig:NNCMS width="50%"}
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.5\textwidth]{CMS-EXO-19-011_Figure_002.png}
+\caption{ Neural Network used by CERN to locate anomalies in CMS data. \cite{NeuralNetCMS}.}
+\label{fig:NNCMS}
+\end{figure}
 
-On the far left are the inputs, which are fed into 1 dimensional
-convolution layers. These convolution layers act as filters, and
-highlight the locations and strengths of important features in the
-input. Next, the results of these convolution layers are all flattened
-into a single vector. The end result is a classification.
+On the far left are the inputs, which are fed into 1 dimensional convolution layers.  These convolution layers act as filters, and highlight the locations and strengths of important features in the input.  Next, the results of these convolution layers are all flattened into a single vector.  The end result is a classification.  
 
-This process is called forward propagation. Integrated into these
-networks is back propagation as well. Back propagation is a network
-training tactic, where we revisit the weights and biases of the networks
-to alter them in such a way as to produce better results. This is done
-by means of a cost function, where values further away from the expected
-value are penalized.
+This process is called forward propagation.  Integrated into these networks is back propagation as well.  Back propagation is a network training tactic, where we revisit the weights and biases of the networks to alter them in such a way as to produce better results.  This is done by means of a cost function, where values further away from the expected value are penalized.
 
-This particular neural network is used by CERN to search for new exotic
-particles [@NeuralNetCMS].
+This particular neural network is used by CERN to search for new exotic particles \cite{NeuralNetCMS}.
 
-# Experimental set-up and procedure
 
-For this project, there are 5 input parameters per particle. Mass, the
-three Cartesian components of the momentum, and Tau. And two neural
-networks, one ordinary one and one adversarial one (which includes a
-base model).
 
-## The Neural Networks
+\section{Experimental set-up and procedure}
 
-The testing and training data sets all contained a million simulation
-particles for each of the two distributions.
+For this project, there are 5 input parameters per particle.  Mass, the three Cartesian components of the momentum, and Tau. And two neural networks, one ordinary one and one adversarial one (which includes a base model).
 
-The training data set was then fed into an ordinary neural network, and
-then a separate adversarial neural network.
+\subsection{The Neural Networks}
 
-Once training was complete, the test data set was used to evaluate both
-neural networks.
+The testing and training data sets all contained a million simulation particles for each of the two distributions.
 
-![The ordinary stand-alone neural network model for this
-project.](OrdinaryNN.png){#fig:ModelO width="50%"}
+The training data set was then fed into an ordinary neural network, a base model network and then a separate adversarial neural network which uses the base model network.
 
-![The base model used for adversarial model for this
-project.](Screen Shot 2021-05-03 at 10.00.17 PM.png){#fig:ModelA
-width="50%"}
+Once training was complete, the test data set was used to evaluate all neural networks.
 
-![The adversarial model used for this
-project.](Screen Shot 2021-05-03 at 9.59.48 PM.png){#fig:ModelB
-width="50%"}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\textwidth]{OrdinaryNN.png}
+\caption{The ordinary stand-alone neural network model for this project.}
+\label{fig:ModelO}
+\end{figure}
 
-These images (Figures [7](#fig:ModelO){reference-type="ref"
-reference="fig:ModelO"}, [8](#fig:ModelA){reference-type="ref"
-reference="fig:ModelA"} and [9](#fig:ModelB){reference-type="ref"
-reference="fig:ModelB"}) are the models used in this project. Figure
-[7](#fig:ModelO){reference-type="ref" reference="fig:ModelO"} is the
-ordinary neural network which is stand-alone, meaning it produces its
-own results independently. Figure [8](#fig:ModelA){reference-type="ref"
-reference="fig:ModelA"} is the base model, where the five input
-parameter layers are concatenated into a single layer, then run through
-4 hidden layers before being flattened, sent to the activation function,
-and then a classification is outputted. Figure
-[9](#fig:ModelB){reference-type="ref" reference="fig:ModelB"} is the
-adversary for the base model, which competes with the base model to
-produce better results. The adversary model will produce slightly
-different results in order to try to fool the base model during
-training, resulting in a more robust neural network.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\textwidth]{Screen Shot 2021-05-03 at 10.00.17 PM.png}
+\caption{The base model used for adversarial model for this project, as well as a stand-alone model.}
+\label{fig:ModelA}
+\end{figure}
 
-## The Inputs
 
-The five inputs to the neural networks are the masses, the three
-Cartesian coordinates of the momentum, and Tau.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\textwidth]{Screen Shot 2021-05-03 at 9.59.48 PM.png}
+\caption{The adversarial model used for this project.}
+\label{fig:ModelB}
+\end{figure}
 
-The three momentum components were drawn with a constant value for the
-magnitude of the momentum. Theta and Phi were drawn from a uniform
-distribution. This makes the momentum vectors form a sphere, where the
-particles' momentum is on the surface of the sphere.
+These images (Figures \ref{fig:ModelO}, \ref{fig:ModelA} and \ref{fig:ModelB}) are the models used in this project.  Figure \ref{fig:ModelO} is the ordinary neural network which is stand-alone, meaning it produces its own results independently.  Figure \ref{fig:ModelA} is the base model, where the five input parameter layers are concatenated into a single layer, then run through 4 hidden layers before being flattened, sent to the activation function, and then a classification is outputted. Figure \ref{fig:ModelB} is the adversary for the base model, which competes with the base model to produce better results.  The adversary model will produce slightly different results in order to try to fool the base model during training, resulting in a more robust neural network.
 
-![3-Momentum. Forms a hollow sphere as all particles have constant
-momentum.](Momentum.png){#fig:momentum width="50%"}
+\subsection{The Inputs}
 
-The masses were pulled from either an exponential or a Gaussian
-distribution. This is the classification factor for the Neural Network.
-The neural networks will return a number for each simulation particle,
-indicating whether the mass of it came from the exponential or Gaussian
-distribution.
+The five inputs to the neural networks are the masses, the three Cartesian coordinates of the momentum, and Tau.
 
-![Mass Distributions used in the training data set. The testing data set
-uses the same program to generate another with random
-numbers.](Mass.png){#fig:mass width="50%"}
+The three momentum components were drawn with a constant value for the magnitude of the momentum.  Theta and Phi were drawn from a uniform distribution.  This makes the momentum vectors form a sphere, where the particles’ momentum is on the surface of the sphere. 
 
-Tau is a measure of N-subjettiness, which measures how many sub-jets are
-in a jet. Tau was drawn from two different exponential distributions,
-one for each classification.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\textwidth]{Momentum.png}
+\caption{3-Momentum.  Forms a hollow sphere as all particles have constant momentum.}
+\label{fig:momentum}
+\end{figure}
 
-![Tau Distributions used in the training data set. The testing data set
-uses the same program to generate another with random
-numbers.](Tau.png){#fig:tau width="50%"}
+The masses were pulled from either an exponential or a Gaussian distribution. 
+This is the classification factor for the Neural Network.  The neural networks will return a number for each simulation particle, indicating whether the mass of it came from the exponential or Gaussian distribution.
 
-# Results
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.5\textwidth]{Mass.png}
+\caption{Mass Distributions used in the training data set.  The testing data set uses the same program to generate another with random numbers.}
+\label{fig:mass}
+\end{figure}
 
-The results of this project can be seen in Figures
-[13](#fig:results){reference-type="ref" reference="fig:results"} and
-[14](#fig:compare){reference-type="ref" reference="fig:compare"}.
+\vspace{3cm}
 
-Figure [13](#fig:results){reference-type="ref" reference="fig:results"}
-is a printout of the program. It shows the percent correct and incorrect
-classifications of either Exponential or Gaussian for both neural
-network models, the ordinary neural network and the adversarial neural
-network. These results were run with a testing and training data size of
-1 million per the two distributions.
+Tau is a measure of N-subjettiness, which measures how many sub-jets are in a jet.  Tau was drawn from two different exponential distributions, one for each classification.
 
-![Results. This is a print out from the program of the percent correct
-and incorrect classifications of both models and both distributions per
-model.](Results.png){#fig:results width="50%"}
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.5\textwidth]{Tau.png}
+\caption{Tau Distributions used in the training data set.  The testing data set uses the same program to generate another with random numbers.}
+\label{fig:tau}
+\end{figure}
 
-From Figure [13](#fig:results){reference-type="ref"
-reference="fig:results"}, a summary of the results from both neural
-networks for both distributions. Both have around the same accuracy for
-the test data set of between 78.13 percent and 80.25 percent accuracy.
-However, the adversarial neural network has a smaller range of values
-for the correct predictions, a range spanning 0.35 percent between the
-two distributions being correctly predicted, as opposed to the normal
-neural network having a range of 2.12 percent accuracy between correctly
-predicting a exponential vs a Gaussian distribution. Across all runs,
-the adversarial neural network had a smaller range of accuracy
-difference between the two distributions over the ordinary neural
-network. For all runs, the range of accuracy of the adversarial neural
-network is contained within the range of the ordinary neural network.
-Also, the ordinary neural network was better at predicting the
-classification of an exponential distribution across all runs.
+\section{Results}
 
-![Comparison between models, incorrect classification results, run for
-varies sizes of training and testing data
-sets.](CompareIncorrect.png){#fig:compare width="50%"}
+The results of this project can be seen in Figures \ref{fig:results} and \ref{fig:compare}.  
 
-Figure [14](#fig:compare){reference-type="ref" reference="fig:compare"}
-is the results of computing these percent errors for N = \[100, 250,
-500, 750, 1000, 2500, 5000, 7500, 10000, 25000, 50000, 75000, 100000,
-250000, 500000, 750000, 1000000\], and plotting N vs percent error of
-incorrect classifications for each model and distribution.
+Figure \ref{fig:results} is a printout of the program.  It shows the percent correct and incorrect classifications of either Exponential or Gaussian for all neural network models, the ordinary neural network, the base model and the adversarial neural network.  These results were run with a testing and training data size of 1 million per the two distributions.
 
-As can be seen in Figure [14](#fig:compare){reference-type="ref"
-reference="fig:compare"}, for small data set sizes the adversarial
-network does a better job than the ordinary neural network. The
-adversarial neural network also has a smaller range of accuracy at 1
-million particles per distribution than the ordinary neural network, as
-can be confirmed when looking at the spacing of the lines on the far
-right.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\textwidth]{Results.png}
+\caption{Results.  This is a print out from the program of the percent correct and incorrect classifications of all models and both distributions per model.}
+\label{fig:results}
+\end{figure}
 
-# Summary and Conclusions
+From Figure \ref{fig:results}, a summary of the results from all neural networks for both distributions.  All have around the same accuracy for the test data set of between 78 percent and 82 percent accuracy.  However, the adversarial neural network has a smaller range of values for the correct predictions, a range spanning 1.12 percent between the two distributions being correctly predicted, as opposed to the normal neural network having a range of 2.67 percent accuracy and the base model 3.52 percent between correctly predicting a exponential vs a Gaussian distribution.  All but the Adversarial model correctly classified the exponential model more than the Gaussian model.  Across all runs, the adversarial neural network had a smaller range of accuracy difference between the two distributions over the ordinary neural network.  For all runs, the range of accuracy of the adversarial neural network is contained within the range of the ordinary neural network.  Also, the ordinary neural network and the base model were better at predicting the classification of an exponential distribution across all runs.
 
-In conclusion, Neural Networks are a very powerful tool that can be
-applied to High Energy Particle Physics problems, such as jet
-reconstruction. By reconstructing jets, and finding the particles that
-originated the jet, new physics can be discovered.
 
-Neural Networks have many different models and can be applied in a
-number of different ways. As such, exploring these options will be
-beneficial in scientific research.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\textwidth]{CompareIncorrect.png}
+\caption{Comparison between models, incorrect classification results, run for varies sizes of training and testing data sets.}
+\label{fig:compare}
+\end{figure}
+
+Figure \ref{fig:compare} is the results of computing these percent errors for N = [100, 250, 500, 750, 1000, 2500, 5000, 7500, 10000, 25000, 50000, 75000, 100000, 250000, 500000, 750000, 1000000], and plotting N vs percent error of incorrect classifications for each model and distribution.
+
+As can be seen in Figure \ref{fig:compare}, as the size of the data set increases the percent of incorrect classifications start to even out.  Towards one million particles per distribution all neural networks have around the same performance.
+
+\section{Summary and Conclusions}
+In conclusion, Neural Networks are a very powerful tool that can be applied to High Energy Particle Physics problems, such as jet reconstruction.  By reconstructing jets, and finding the particles that originated the jet, new physics can be discovered.  
+
+Neural Networks have many different models and can be applied in a number of different ways.  As such, exploring these options will be beneficial in scientific research. 
+
+\begin{thebibliography}{1}
+	
+	\bibitem{particleBook} 
+	Martin, Brian and Graham Shaw. {\em Nuclear and Particle Physics: An Introduction}. Wiley Publishing, 3rd edition, 2019.
+	
+	\bibitem{LHC} 
+	"Facts and figures about the LHC", CERN, https://home.cern/resources/faqs/facts-and-figures-about-lhc
+	
+	\bibitem{CMS}
+	"CMS", CERN, https://home.cern/science/experiments/cms
+	
+	\bibitem{Paper1}
+	"Deep learning in jet reconstruction at CMS", Markus Stoye1 on behalf of the CMS collaboration. https://indico.cern.ch/event/567550/papers/2629600/files/5888-ACAT.pdf
+	
+	\bibitem{Paper2}
+	Decorrelated Jet Substructure Tagging using Adversarial Neural Networks, https://arxiv.org/pdf/1703.03507.pdf
+	
+	\bibitem{dataSize}
+	The rise of deep learning. CERNCOURIER. https://cerncourier.com/a/the-rise-of-deep-learning/
+	
+	\bibitem{NeuralNet}
+	"A Beginner's Guide to Neural Networks and Deep Learning", https://wiki.pathmind.com/neural-network
+
+	\bibitem{NeuralNetCMS}
+	USING ARTIFICIAL INTELLIGENCE TO SEARCH FOR NEW EXOTIC PARTICLES, CMS Collaboration, https://cms.cern/news/using-artificial-intelligence-search-new-exotic-particles
+	
+	\bibitem{Jets}
+	"JETS AT CMS AND THE DETERMINATION OF THEIR ENERGY SCALE", CERN, https://cms.cern/news/jets-cms-and-determination-their-energy-scale
+	
+	\bibitem{jetTagging}
+	"Jets aren’t just a game of tag anymore", Matthew Baumgart, Adam Leibovich, Thomas Mehen, and Ira Rothstein, https://www.particlebites.com/?p=4007
+	
+	\bibitem{Jets2}
+	"Hunting for the platypus particle", Fermilab, https://www.fnal.gov/pub/today/images/
+	images12/CMSResult121012\_Figure01.jpg
+	
+	\bibitem{sampleData}
+	Open Data CERN. "Sample with jet properties for jet-flavor and other jet-related ML studies JetNTuple_QCD_RunII_13TeV_MC", Kallonen, Kimmo, http://opendata.cern.ch/record/12100.
+	
+	\bibitem{subjettiness}
+    "Identifying Boosted Objects with N-subjettiness", Jesse Thaler and Ken Van Tilburg, https://arxiv.org/pdf/1011.2268.pdf
+    
+    \bibitem{Adversarial}
+    Adversarial regularization for image classification, https://www.tensorflow.org/
+    neural_structured_learning/tutorials/adversarial_keras_cnn_mnist
+
