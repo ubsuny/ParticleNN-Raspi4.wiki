@@ -1,5 +1,5 @@
 # Jet Classification using Neural Networks
-Chance Starr
+by Chance Starr
 
 
 
