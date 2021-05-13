@@ -84,7 +84,7 @@ An adversarial neural network is composed of two models, one base model, and one
 Here is a more complex neural network used for jet reconstruction.
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/CMS-EXO-19-011_Figure_002.png)
-**Neural Network used by CERN to locate anomalies in CMS data. \cite{NeuralNetCMS}.}**
+**Neural Network used by CERN to locate anomalies in CMS data. \cite{NeuralNetCMS}.**
 
 
 On the far left are the inputs, which are fed into 1 dimensional convolution layers.  These convolution layers act as filters, and highlight the locations and strengths of important features in the input.  Next, the results of these convolution layers are all flattened into a single vector.  The end result is a classification.  
@@ -128,12 +128,14 @@ The five inputs to the neural networks are the masses, the three Cartesian coord
 The three momentum components were drawn with a constant value for the magnitude of the momentum.  Theta and Phi were drawn from a uniform distribution.  This makes the momentum vectors form a sphere, where the particles’ momentum is on the surface of the sphere. 
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/Momentum.png)
+
 **3-Momentum.  Forms a hollow sphere as all particles have constant momentum.**
 
 The masses were pulled from either an exponential or a Gaussian distribution. 
 This is the classification factor for the Neural Network.  The neural networks will return a number for each simulation particle, indicating whether the mass of it came from the exponential or Gaussian distribution.
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/Mass.png)
+
 **Mass Distributions used in the training data set.  The testing data set uses the same program to generate another with random numbers.**
 
 \vspace{3cm}
@@ -141,6 +143,7 @@ This is the classification factor for the Neural Network.  The neural networks w
 Tau is a measure of N-subjettiness, which measures how many sub-jets are in a jet.  Tau was drawn from two different exponential distributions, one for each classification.
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/Tau.png)
+
 **Tau Distributions used in the training data set.  The testing data set uses the same program to generate another with random numbers.**
 
 ## Results
@@ -156,6 +159,7 @@ From Figure \ref{fig:results}, a summary of the results from all neural networks
 
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/CompareIncorrect.png)
+
 **Comparison between models, incorrect classification results, run for varies sizes of training and testing data sets.**
 
 
