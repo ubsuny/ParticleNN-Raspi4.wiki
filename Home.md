@@ -55,7 +55,7 @@ Jet substructure observables are the physical quantities measured that assist in
 
 $\tau_N$, which represents N-subjettiness, which uses jet shapes, is used to identify boosted hadronically-decaying objects, and when combined with invariant mass, an effective way to tag boosted objects and reject background jets [13].
 
-Figure \ref{fig:SampleData} is a screen clip from CERN's Open Data platform.  As can be seen, CERN has many algorithms already that identify the jet mass, angle, and momentum from the raw detector data.
+The figure below is a screen clip from CERN's Open Data platform.  As can be seen, CERN has many algorithms already that identify the jet mass, angle, and momentum from the raw detector data.
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/SampleData.png)
 **A screen capture from CERN's Open Data Platform, listing some of the variables one can obtain from their website, based off of real jet data.  Taken from [12].**
@@ -70,7 +70,7 @@ Neural Networks are essentially a form of machine learning, where the computer i
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/NeuralNetwork.png)
 **A representation of a Neural Network's layers, taken from [7].**
 
-Figure \ref{fig:NN} shows a representation of a Neural Network's inner workings. Now, I shall explain what the pieces in this image mean.  Let me begin by stating a neural network is first constructed, then trained, then tested before use.
+The figure above shows a representation of a Neural Network's inner workings. Now, I shall explain what the pieces in this image mean.  Let me begin by stating a neural network is first constructed, then trained, then tested before use.
 The first layer on the far left represents the inputs to the neural network.  These could be vectors of numbers, images, audio clips, anything data related [7].  Whatever the data is, it will all be converted to numbers for reasons that will become apparent later on in this section.
 
 The next layer, the weights, are numbers associated with certain features of the inputs, dampening or amplifying certain features which the network deems as necessary for what it is learning about.  These weights are varied during the training stage of a neural network and the process is automated.  The user never has to set the weights themselves for most high level work as this is built into most generic neural network programs, such as tensorflow.  The weights the neural network decides upon after training are then set and used for the test data set [7].
@@ -119,7 +119,7 @@ Once training was complete, the test data set was used to evaluate all neural ne
 **The adversarial model used for this project.**
 
 
-These images (Figures \ref{fig:ModelO}, \ref{fig:ModelA} and \ref{fig:ModelB}) are the models used in this project.  Figure \ref{fig:ModelO} is the ordinary neural network which is stand-alone, meaning it produces its own results independently.  Figure \ref{fig:ModelA} is the base model, where the five input parameter layers are concatenated into a single layer, then run through 4 hidden layers before being flattened, sent to the activation function, and then a classification is outputted. Figure \ref{fig:ModelB} is the adversary for the base model, which competes with the base model to produce better results.  The adversary model will produce slightly different results in order to try to fool the base model during training, resulting in a more robust neural network.
+These images are the models used in this project.  The first one is the ordinary neural network which is stand-alone, meaning it produces its own results independently.  The second image is the base model, where the five input parameter layers are concatenated into a single layer, then run through 4 hidden layers before being flattened, sent to the activation function, and then a classification is outputted. The last image is the adversary for the base model, which competes with the base model to produce better results.  The adversary model will produce slightly different results in order to try to fool the base model during training, resulting in a more robust neural network.
 
 ### The Inputs
 
@@ -148,14 +148,14 @@ Tau is a measure of N-subjettiness, which measures how many sub-jets are in a je
 
 ## Results
 
-The results of this project can be seen in Figures \ref{fig:results} and \ref{fig:compare}.  
+The results of this project can be seen in the below images.  
 
-Figure \ref{fig:results} is a printout of the program.  It shows the percent correct and incorrect classifications of either Exponential or Gaussian for all neural network models, the ordinary neural network, the base model and the adversarial neural network.  These results were run with a testing and training data size of 1 million per the two distributions.
+The first image is a printout of the program.  It shows the percent correct and incorrect classifications of either Exponential or Gaussian for all neural network models, the ordinary neural network, the base model and the adversarial neural network.  These results were run with a testing and training data size of 1 million per the two distributions.
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/Results.png)
 **Results.  This is a print out from the program of the percent correct and incorrect classifications of all models and both distributions per model.**
 
-From Figure \ref{fig:results}, a summary of the results from all neural networks for both distributions.  All have around the same accuracy for the test data set of between 78 percent and 82 percent accuracy.  However, the adversarial neural network has a smaller range of values for the correct predictions, a range spanning 1.12 percent between the two distributions being correctly predicted, as opposed to the normal neural network having a range of 2.67 percent accuracy and the base model 3.52 percent between correctly predicting a exponential vs a Gaussian distribution.  All but the Adversarial model correctly classified the exponential model more than the Gaussian model.  Across all runs, the adversarial neural network had a smaller range of accuracy difference between the two distributions over the ordinary neural network.  For all runs, the range of accuracy of the adversarial neural network is contained within the range of the ordinary neural network.  Also, the ordinary neural network and the base model were better at predicting the classification of an exponential distribution across all runs.
+From the above image, a summary of the results from all neural networks for both distributions.  All have around the same accuracy for the test data set of between 78 percent and 82 percent accuracy.  However, the adversarial neural network has a smaller range of values for the correct predictions, a range spanning 1.12 percent between the two distributions being correctly predicted, as opposed to the normal neural network having a range of 2.67 percent accuracy and the base model 3.52 percent between correctly predicting a exponential vs a Gaussian distribution.  All but the Adversarial model correctly classified the exponential model more than the Gaussian model.  Across all runs, the adversarial neural network had a smaller range of accuracy difference between the two distributions over the ordinary neural network.  For all runs, the range of accuracy of the adversarial neural network is contained within the range of the ordinary neural network.  Also, the ordinary neural network and the base model were better at predicting the classification of an exponential distribution across all runs.
 
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/CompareIncorrect.png)
@@ -163,9 +163,9 @@ From Figure \ref{fig:results}, a summary of the results from all neural networks
 **Comparison between models, incorrect classification results, run for varies sizes of training and testing data sets.**
 
 
-Figure \ref{fig:compare} is the results of computing these percent errors for N = [100, 250, 500, 750, 1000, 2500, 5000, 7500, 10000, 25000, 50000, 75000, 100000, 250000, 500000, 750000, 1000000], and plotting N vs percent error of incorrect classifications for each model and distribution.
+The above image is the results of computing these percent errors for N = [100, 250, 500, 750, 1000, 2500, 5000, 7500, 10000, 25000, 50000, 75000, 100000, 250000, 500000, 750000, 1000000], and plotting N vs percent error of incorrect classifications for each model and distribution.
 
-As can be seen in Figure \ref{fig:compare}, as the size of the data set increases the percent of incorrect classifications start to even out.  Towards one million particles per distribution all neural networks have around the same performance.
+As can be seen in the above image, as the size of the data set increases the percent of incorrect classifications start to even out.  Towards one million particles per distribution all neural networks have around the same performance.
 
 ## Summary and Conclusions
 In conclusion, Neural Networks are a very powerful tool that can be applied to High Energy Particle Physics problems, such as jet reconstruction.  By reconstructing jets, and finding the particles that originated the jet, new physics can be discovered.  
