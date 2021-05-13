@@ -111,17 +111,20 @@ Once training was complete, the test data set was used to evaluate all neural ne
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/OrdinaryNN.png)
 **The ordinary stand-alone neural network model for this project.}**
 
+The above model is an Ordinary Neural Network.  It is a stand-alone model that produces its own predictions independently of the other two models.
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/ModelB.png)
 **The base model used for adversarial model for this project, as well as a stand-alone model.**
 
+The above model, the Base Model, can be compared to the Neural Network used by CERN to locate anomalies in CMS data shown in the Theory Section above.  This model closely matches the layers found in the CMS model, with the exception that back propagation was not used.  This model was used as a stand-alone model that produced its own predictions independently, as well as the base model used for the Adversarial model below.
 
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/ModelA.png)
 **The adversarial model used for this project.**
 
+The above Adversarial Model produced its own predictions.  This model attempted to trick the base model into making mistakes during training so that it may become more robust to slightly altered data.
 
-These images are the models used in this project.  The first one is the ordinary neural network which is stand-alone, meaning it produces its own results independently.  The second image is the base model, where the five input parameter layers are concatenated into a single layer, then run through 4 hidden layers before being flattened, sent to the activation function, and then a classification is outputted. The last image is the adversary for the base model, which competes with the base model to produce better results.  The adversary model will produce slightly different results in order to try to fool the base model during training, resulting in a more robust neural network.
+In summary, these images are the models used in this project.  The first one is the ordinary neural network which is stand-alone, meaning it produces its own results independently.  The second image is the base model, where the five input parameter layers are concatenated into a single layer, then run through 4 hidden layers before being flattened, sent to the activation function, and then a classification is outputted. The last image is the adversary for the base model, which competes with the base model to produce better results.  The adversary model will produce slightly different results in order to try to fool the base model during training, resulting in a more robust neural network.
 
 ### The Inputs
 
