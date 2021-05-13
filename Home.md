@@ -1,4 +1,4 @@
-#Jet Classification using Neural Networks#
+#Jet Classification using Neural Networks
 Chance Starr
 
 \begin{abstract}
