@@ -75,7 +75,7 @@ The first layer on the far left represents the inputs to the neural network.  Th
 
 The next layer, the weights, are numbers associated with certain features of the inputs, dampening or amplifying certain features which the network deems as necessary for what it is learning about.  These weights are varied during the training stage of a neural network and the process is automated.  The user never has to set the weights themselves for most high level work as this is built into most generic neural network programs, such as tensorflow.  The weights the neural network decides upon after training are then set and used for the test data set [7].
 
-The net input function sums all the inputs multiplied by there weights.  This resulting single number is then feed into the activation function, which decides upon the classification based off of this single number.  That classification is the output  \cite{NeuralNet}.
+The net input function sums all the inputs multiplied by there weights.  This resulting single number is then feed into the activation function, which decides upon the classification based off of this single number.  That classification is the output [7].
 
 An adversarial neural network is composed of two models, one base model, and one adversary model.  This is a training technique, in which slightly altered data, made by the adversary model, is fed into the base model.  This causes the base model to become more robust [14].
 
@@ -143,7 +143,6 @@ This is the classification factor for the Neural Network.  The neural networks w
 
 **Mass Distributions used in the training data set.  The testing data set uses the same program to generate another with random numbers.**
 
-\vspace{3cm}
 
 Tau is a measure of N-subjettiness, which measures how many sub-jets are in a jet.  Tau was drawn from two different exponential distributions, one for each classification.
 
@@ -179,7 +178,7 @@ Neural Networks have many different models and can be applied in a number of dif
 
 ## References
 	 
-[1] Martin, Brian and Graham Shaw. {\em Nuclear and Particle Physics: An Introduction}. Wiley Publishing, 3rd edition, 2019.
+[1] Martin, Brian and Graham Shaw. Nuclear and Particle Physics: An Introduction. Wiley Publishing, 3rd edition, 2019.
 	
 [2] "Facts and figures about the LHC", CERN, https://home.cern/resources/faqs/facts-and-figures-about-lhc
 	
