@@ -1,13 +1,16 @@
 # Jet Classification using Neural Networks
 Chance Starr
 
-\begin{abstract}
+
+
+## Abstract
 
 The goal of this work is to create a simple Particle Neural Network toy model that uses machine learning to classify particle groups using simulation data.  Specifically, to determine lighter particles from heavier particles in jet data. Three different neural networks were compared.  This project is related to work done in Dr. Salvatore Rappoccio's research group at the University at Buffalo.
 \end{abstract}
 
 
-\section{Introduction}
+## Introduction
+
 The goal of this project was to use machine learning tactics, neural networks, to do a form of jet reconstruction.  The main goal to distinguish signal from background jets.
 
 Signal jets are heavier standard model particles that decay hadronically.  They represent a Gaussian distribution. Background jets are light quarks and gluons, and represent an exponential distribution.
@@ -15,7 +18,7 @@ Signal jets are heavier standard model particles that decay hadronically.  They 
 However, for each individual particle, it is hard to tell whether it came from a Gaussian or exponential distribution.  That is why we use machine learning to train a neural network on a large amount of training data.  That way, when we request the classification of a single particle, we can get an answer as to which distribution it came from.
 
 
-\section{Background}
+## Background
 To begin, lets start with some definitions.
 Hadrons are particles containing two or three quarks/antiquarks.  Either a quark anti-quark pair or three quarks or three anti-quarks.  Familiar Hadrons being the proton and neutron.
 Quarks, which are the building blocks of Hadrons are short lived and can not exist alone.  Therefore, we are forced to look at Hadrons in order to study quarks \cite{particleBook}.
@@ -40,10 +43,10 @@ These jets enter a detector.  A general-purpose detector at CERN is the CMS, Com
 \label{fig:detectors}
 \end{figure}
 
-\section{Theory}
+## Theory
 This project is a joining of physics concepts (particle physics) and computer science tools (machine learning, programming).  As such, the theory section is split into two parts to compensate the contrast of fields.
 
-\subsection{Physics Theory}
+### Physics Theory
 Jet reconstruction is taking the data from the detectors and discerning what actually took place during the collision, such as the particles created. 
 
 A common problem encountered in jet reconstruction has to do with the nature of the detectors themselves.  Hadron decay products entering the detectors can overlap, such that distinguishing them from a single particle becomes difficult.  The solutions to these problems are called jet tagging techniques \cite{Paper2}.
@@ -76,7 +79,7 @@ Figure \ref{fig:SampleData} is a screen clip from CERN's Open Data platform.  As
 
 
 
-\subsection{Machine Learning Theory}
+### Machine Learning Theory
 CERN does hundreds of millions of proton-proton collisions every second, producing 25 GB/s \cite{dataSize}.  Due to the immensely large amount of data CERN generates regarding jets and particle collisions, machine learning is a powerful tool for us humans to be able to find what we are looking for.  To this end, we use machine learning tactics.
 
 Neural Networks are essentially a form of machine learning, where the computer is able to make simple decisions and learn from its mistakes, unsupervised. The unsupervised part is very important, as a human going through all this information would take many lifetimes for a mere fraction of the data. 
@@ -97,7 +100,7 @@ The net input function sums all the inputs multiplied by there weights.  This re
 
 An adversarial neural network is composed of two models, one base model, and one adversary model.  This is a training technique, in which slightly altered data, made by the adversary model, is fed into the base model.  This causes the base model to become more robust \cite{Adversarial}.
 
-\subsubsection{Successful related work by CMS collaboration}
+### Successful related work by CMS collaboration
 
 Here is a more complex neural network used for jet reconstruction.
 
@@ -115,12 +118,11 @@ This process is called forward propagation.  Integrated into these networks is b
 This particular neural network is used by CERN to search for new exotic particles \cite{NeuralNetCMS}.
 
 
-
-\section{Experimental set-up and procedure}
+## Experimental set-up and procedure
 
 For this project, there are 5 input parameters per particle.  Mass, the three Cartesian components of the momentum, and Tau. And two neural networks, one ordinary one and one adversarial one (which includes a base model).
 
-\subsection{The Neural Networks}
+### The Neural Networks
 
 The testing and training data sets all contained a million simulation particles for each of the two distributions.
 
@@ -152,7 +154,7 @@ Once training was complete, the test data set was used to evaluate all neural ne
 
 These images (Figures \ref{fig:ModelO}, \ref{fig:ModelA} and \ref{fig:ModelB}) are the models used in this project.  Figure \ref{fig:ModelO} is the ordinary neural network which is stand-alone, meaning it produces its own results independently.  Figure \ref{fig:ModelA} is the base model, where the five input parameter layers are concatenated into a single layer, then run through 4 hidden layers before being flattened, sent to the activation function, and then a classification is outputted. Figure \ref{fig:ModelB} is the adversary for the base model, which competes with the base model to produce better results.  The adversary model will produce slightly different results in order to try to fool the base model during training, resulting in a more robust neural network.
 
-\subsection{The Inputs}
+### The Inputs
 
 The five inputs to the neural networks are the masses, the three Cartesian coordinates of the momentum, and Tau.
 
@@ -186,7 +188,7 @@ Tau is a measure of N-subjettiness, which measures how many sub-jets are in a je
 \label{fig:tau}
 \end{figure}
 
-\section{Results}
+## Results
 
 The results of this project can be seen in Figures \ref{fig:results} and \ref{fig:compare}.  
 
@@ -213,12 +215,12 @@ Figure \ref{fig:compare} is the results of computing these percent errors for N 
 
 As can be seen in Figure \ref{fig:compare}, as the size of the data set increases the percent of incorrect classifications start to even out.  Towards one million particles per distribution all neural networks have around the same performance.
 
-\section{Summary and Conclusions}
+## Summary and Conclusions
 In conclusion, Neural Networks are a very powerful tool that can be applied to High Energy Particle Physics problems, such as jet reconstruction.  By reconstructing jets, and finding the particles that originated the jet, new physics can be discovered.  
 
 Neural Networks have many different models and can be applied in a number of different ways.  As such, exploring these options will be beneficial in scientific research. 
 
-\begin{thebibliography}{1}
+## References
 	
 	\bibitem{particleBook} 
 	Martin, Brian and Graham Shaw. {\em Nuclear and Particle Physics: An Introduction}. Wiley Publishing, 3rd edition, 2019.
