@@ -93,6 +93,8 @@ This process is called forward propagation.  Integrated into these networks is b
 
 This particular neural network is used by CERN to search for new exotic particles [8].
 
+The models created for this project are an Ordinary Neural Network, a Base Model Neural Network, and an Adversarial Neural Network.  The Adversarial Neural Network uses the Base Model Neural Network and attempts to trick the Base Model with slightly altered data to make it more robust.  Of these models, the Base Model Neural Network closely resembles the Neural Network used by CERN to locate anomalies in CMS data, with the exclusion of back propagation.
+
 
 ## Experimental set-up and procedure
 
