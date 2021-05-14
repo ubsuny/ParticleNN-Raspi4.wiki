@@ -23,6 +23,7 @@ Hadrons are particles containing two or three quarks/antiquarks.  Either a quark
 Quarks, which are the building blocks of Hadrons are short lived and can not exist alone.  Therefore, we are forced to look at Hadrons in order to study quarks [1].
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/Quarks.png)
+
 **All the different Quarks are contained in this image.**
 
 In particle accelerators, such as the LHC (Large Hadron Collider) located at CERN in Geneva, Switzerland, Hadrons (protons or ions) are accelerated to near the speed of light and smashed into each other in order to break the particles themselves apart [2].
