@@ -24,7 +24,7 @@ Quarks, which are the building blocks of Hadrons are short lived and can not exi
 
 ![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/Quarks.png)
 
-**All the different Quarks are contained in the above image.**
+**All the different Quarks are contained in the above image [15].**
 
 In particle accelerators, such as the LHC (Large Hadron Collider) located at CERN in Geneva, Switzerland, Hadrons (protons or ions) are accelerated to near the speed of light and smashed into each other in order to break the particles themselves apart [2].
 
@@ -211,4 +211,6 @@ Neural Networks have many different models and can be applied in a number of dif
     
 [14] Adversarial regularization for image classification, https://www.tensorflow.org/
     neural_structured_learning/tutorials/adversarial_keras_cnn_mnist
+
+[15] What are quarks? https://www.quora.com/What-are-quarks
 
