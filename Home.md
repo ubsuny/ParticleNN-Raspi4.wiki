@@ -22,6 +22,9 @@ To begin, lets start with some definitions.
 Hadrons are particles containing two or three quarks/antiquarks.  Either a quark anti-quark pair or three quarks or three anti-quarks.  Familiar Hadrons being the proton and neutron.
 Quarks, which are the building blocks of Hadrons are short lived and can not exist alone.  Therefore, we are forced to look at Hadrons in order to study quarks [1].
 
+![](https://github.com/ubsuny/ParticleNN-Raspi4/blob/main/Images/Quarks.png)
+**All the different Quarks are contained in this image.**
+
 In particle accelerators, such as the LHC (Large Hadron Collider) located at CERN in Geneva, Switzerland, Hadrons (protons or ions) are accelerated to near the speed of light and smashed into each other in order to break the particles themselves apart [2].
 
 Jets result from Hadron-Hadron collisions.  When a particle collision occurs in a particle accelerator, the particle pieces flash outward from the collision point in a spherical shape, called a jet [11].  The debris are the experimental signatures of quarks and gluons. When the collision occurs, hadronisation takes effect immediately afterwards leading to a collimated spray of Hadrons, which we call the jet [9].  The goal is to identify which particles are created in the collision, and especially to identify if new, undiscovered particles are present.
